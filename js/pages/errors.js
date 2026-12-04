@@ -1,0 +1,38 @@
+window.BasiraPage = { init: function () {
+  if (!UI.init('errors', true)) return;
+  var root = document.querySelector('#app .wrap'), at = Store.attempts(), E = Engine, T = E.data.errorTypes, filter = 'all';
+  var mistakes = [];
+  at.forEach(function (a) { a.answers.forEach(function (x) { if (!x.correct) mistakes.push({ x: x, ts: a.ts }); }); });
+  mistakes.sort(function (a, b) { return b.ts - a.ts; });
+  if (!mistakes.length) {
+    root.innerHTML = '<div class="page-head"><h1>تحليل الأخطاء</h1></div><div class="card empty"><div class="big">🔍</div><h2>لا توجد أخطاء مسجلة بعد</h2><p class="mut">حلّ اختبارًا وسنصنّف كل خطأ ونشرح سببه.</p><a class="btn" href="quiz.html?mode=placement">ابدأ اختبارًا</a></div>';
+    return;
+  }
+  var ec = E.errorCounts(at), total = mistakes.length, max = Math.max.apply(null, Object.keys(ec).map(function (k) { return ec[k]; }));
+  var byC = {}; mistakes.forEach(function (m) { byC[m.x.concept] = (byC[m.x.concept] || 0) + 1; });
+  function list() {
+    var rows = mistakes.filter(function (m) { return filter === 'all' || m.x.err === filter; }).slice(0, 40);
+    return rows.map(function (m) {
+      var q = E.questions[m.x.qid], et = T[m.x.err];
+      return '<div class="card mistake"><div class="expr">' + (q.expr ? UI.mathBlock(q.expr) : '<span class="mut">' + UI.esc(q.prompt) + '</span>') + '</div><div>' +
+        '<div class="row">' + UI.errBadge(m.x.err) + '<span class="mut" style="font-size:.85rem">' + E.concepts[q.concept].name + ' · ' + UI.fmtDate(m.ts) + '</span></div>' +
+        '<div class="compare"><span class="w">إجابتك: ' + UI.mathBlock(String(m.x.given)) + '</span><span class="r">الصحيحة: ' + UI.mathBlock(q.type === 'mcq' ? q.options[q.answer] : q.answer) + '</span></div>' +
+        '<p class="mut" style="margin:0">' + (et ? et.desc + ' ' : '') + UI.rich(q.explain) + '</p></div></div>';
+    }).join('') || '<p class="mut">لا أخطاء من هذا النوع.</p>';
+  }
+  root.innerHTML = '<div class="page-head"><h1>تحليل الأخطاء</h1><p>لا نكتفي بقول «خطأ». نبيّن نوعه، لأن علاج كل نوع مختلف: الخطأ الحسابي يحتاج انتباهًا، وسوء فهم المفهوم يحتاج شرحًا من جديد.</p></div>' +
+    '<div class="grid g2"><div class="card bars"><h3>أنواع الأخطاء (' + total + ')</h3>' + Object.keys(T).map(function (k) {
+      return '<div class="b" style="--c:' + T[k].color + '"><span>' + T[k].name + '</span><div class="meter"><i style="width:' + Math.round(100 * (ec[k] || 0) / max) + '%"></i></div><b>' + (ec[k] || 0) + '</b></div>';
+    }).join('') + '</div>' +
+    '<div class="card"><h3>المفاهيم الأكثر أخطاءً</h3>' + Object.keys(byC).sort(function (a, b) { return byC[b] - byC[a]; }).slice(0, 5).map(function (id) {
+      return '<div class="row" style="justify-content:space-between;padding:4px 0"><a href="map.html?c=' + id + '">' + E.concepts[id].name + '</a><b>' + byC[id] + '</b></div>';
+    }).join('') + '</div></div>' +
+    '<h2 style="margin-top:30px">سجل الأخطاء</h2><div class="chips" id="chips" role="group" aria-label="تصفية حسب النوع"></div><div class="stack" id="list" style="margin-top:16px"></div>';
+  function chips() {
+    document.getElementById('chips').innerHTML = [['all', 'الكل']].concat(Object.keys(T).map(function (k) { return [k, T[k].name]; })).map(function (c) {
+      return '<button class="chip' + (filter === c[0] ? ' on' : '') + '" data-f="' + c[0] + '">' + c[1] + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) { b.onclick = function () { filter = b.dataset.f; chips(); document.getElementById('list').innerHTML = list(); }; });
+  }
+  chips(); document.getElementById('list').innerHTML = list();
+}};
