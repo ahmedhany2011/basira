@@ -2,22 +2,41 @@ window.BasiraPage = { init: function () {
   if (!UI.init('quiz', true)) return;
   var root = document.querySelector('#app .wrap'), P = new URLSearchParams(location.search);
   var mode = P.get('mode'), concept = P.get('concept');
-  var E = Engine, TITLES = { placement: 'اختبار تحديد المستوى', adaptive: 'اختبار متكيّف', concept: 'تدريب على مفهوم' };
+  var E = Engine, TITLES = { placement: 'اختبار تحديد المستوى', adaptive: 'اختبار متكيّف', concept: 'تدريب على مفهوم', level: 'تدريب بمستوى' };
+  var band = P.get('band') || '', level = +P.get('level') || 0;
+  var BAND = {}, LVL = {};
+  E.bands.forEach(function (b) { BAND[b.id] = b.name; });
+  E.levels.forEach(function (l) { LVL[l.n] = l.name; });
+  if (mode === 'level' && !BAND[band]) return menu();
   if (!TITLES[mode] || (mode === 'concept' && !E.concepts[concept])) return menu();
 
   var MAXA = 10, MINA = 6;                        // adaptive: stop between 6 and 10 questions
   var before = E.mastery(Store.attempts());
-  var fixed = mode === 'adaptive' ? [] : E.pick(mode, Store.attempts(), { concept: concept });
+  var fixed = mode === 'adaptive' ? [] : E.pick(mode, Store.attempts(), { concept: concept, band: band, level: level, count: mode === 'level' ? 8 : 0 });
   var i = 0, answers = [], q, order, answered, pending, whyText = null, asked = {}, lastPlan = null, stopReason = null;
   var session = { asked: {}, results: {} };       // diagnostic evidence gathered in this session
+
+  /* the stage picked at sign-up preselects the level filter, so the field has a use */
+  function guessBand() {
+    var u = Store.current(), g = (u && u.grade) || '';
+    if (/^p/.test(g)) return 'primary';
+    if (/^e/.test(g)) return 'prep';
+    if (/^s/.test(g) || /^[123]$/.test(g)) return 'secondary';
+    return 'prep';
+  }
 
   function menu() {
     var opts = E.data.concepts.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
     root.innerHTML = '<div class="page-head"><h1>الاختبارات</h1><p>كل سؤال يظهر لك تغذية راجعة فورية. إن أخطأت، نسألك في أي خطوة حدث الخطأ، وقد نطرح سؤالًا تشخيصيًا قصيرًا على الأساس الذي يعتمد عليه السؤال.</p></div>' +
-      '<div class="grid g3 modes"><div class="card"><h3>تحديد المستوى</h3><p>16 سؤالًا، سؤالان لكل مفهوم (أسهل وأصعب). الأنسب لبداية الرحلة.</p><a class="btn" href="quiz.html?mode=placement">ابدأ</a></div>' +
+      '<div class="grid g3 modes"><div class="card"><h3>تحديد المستوى</h3><p>سؤال واحد لكل مفهوم من مفاهيم المنصة. الأنسب لبداية الرحلة.</p><a class="btn" href="quiz.html?mode=placement">ابدأ</a></div>' +
       '<div class="card"><h3>اختبار متكيّف</h3><p>السؤال التالي يُختار بعد رؤية إجابتك السابقة: يلاحق الخطأ غير المفهوم، ويقيس الأساس المؤكد، ويضبط الصعوبة. يتوقف عندما تصفو الصورة.</p><a class="btn green" href="quiz.html?mode=adaptive">ابدأ</a></div>' +
+      '<div class="card"><h3>تدريب بمستوى</h3><p>8 أسئلة من كل المفاهيم عند مستوى تختاره: المرحلة والصعوبة.</p>' +
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><select id="lb" aria-label="اختر المرحلة">' + E.bands.map(function (b) { return '<option value="' + b.id + '"' + (b.id === guessBand() ? ' selected' : '') + '>' + b.name + '</option>'; }).join('') + '</select>' +
+      '<select id="ll" aria-label="اختر الصعوبة">' + E.levels.map(function (l) { return '<option value="' + l.n + '"' + (l.n === 2 ? ' selected' : '') + '>' + l.name + '</option>'; }).join('') + '</select></div>' +
+      '<button class="btn" id="gl">ابدأ</button></div>' +
       '<div class="card"><h3>تدريب على مفهوم</h3><p>6 أسئلة على مفهوم واحد تختاره.</p><select id="c" aria-label="اختر المفهوم">' + opts + '</select><button class="btn orange" id="go">ابدأ</button></div></div>';
     document.getElementById('go').onclick = function () { location.href = 'quiz.html?mode=concept&concept=' + document.getElementById('c').value; };
+    document.getElementById('gl').onclick = function () { location.href = 'quiz.html?mode=level&band=' + document.getElementById('lb').value + '&level=' + document.getElementById('ll').value; };
   }
 
   /* ---------- question source: fixed list, or chosen one at a time ----- */
@@ -38,7 +57,7 @@ window.BasiraPage = { init: function () {
   function show() {
     answered = false; pending = null;
     order = q.type === 'mcq' ? E.shuffle(q.options.map(function (_, k) { return k; })) : null;
-    var body = '<div class="qwrap"><div class="qtop"><span>' + TITLES[mode] + (mode === 'concept' ? ': ' + E.concepts[concept].name : '') + '</span><span>سؤال ' + pos() + ' من ' + total() + '</span></div>' +
+    var body = '<div class="qwrap"><div class="qtop"><span>' + TITLES[mode] + (mode === 'concept' ? ': ' + E.concepts[concept].name : (mode === 'level' ? ': ' + BAND[band] + ' · ' + (LVL[level] || 'كل المستويات') : '')) + '</span><span>سؤال ' + pos() + ' من ' + total() + '</span></div>' +
       '<div class="meter" style="margin-bottom:18px"><i style="width:' + ((pos() - 1) / total() * 100) + '%"></i></div>' +
       (whyText ? '<p class="why"><b>لماذا هذا السؤال:</b> ' + UI.esc(whyText) + '</p>' : '') +
       '<div class="card qbox"><div class="prompt">' + UI.math(q.prompt) + '</div>' + (q.expr ? '<div class="expr">' + UI.mathBlock(q.expr) + '</div>' : '') +

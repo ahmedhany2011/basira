@@ -28,6 +28,6 @@ window.BasiraPage = { init: function () {
         (d ? '<div class="mut" style="font-size:.85rem;margin:-4px 0 6px">أول جلسة ' + d.first + '% ← آخر جلسة <span class="delta ' + (d.latest >= d.first ? 'up' : 'down') + '">' + d.latest + '%</span></div>' : '');
     }).join('') + '</div>' +
     '<div class="card" style="margin-top:18px;overflow-x:auto"><h3>سجل المحاولات</h3><table><thead><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>الإجابات الصحيحة</th><th>النتيجة</th></tr></thead><tbody>' +
-    ss.slice().reverse().map(function (p, i) { var k = ss.length - i, nm = { placement: 'تحديد مستوى', adaptive: 'متكيّف', concept: 'تدريب مفهوم' }[p.mode] || p.mode;
+    ss.slice().reverse().map(function (p, i) { var k = ss.length - i, nm = { placement: 'تحديد مستوى', adaptive: 'متكيّف', concept: 'تدريب مفهوم', level: 'تدريب مستوى' }[p.mode] || p.mode;
       return '<tr><td>' + k + '</td><td>' + UI.fmtDate(p.ts) + '</td><td>' + nm + (p.demo ? ' <span class="badge st-untested">تجريبي</span>' : '') + '</td><td>' + p.right + ' / ' + p.total + '</td><td><b>' + p.pct + '%</b></td></tr>'; }).join('') + '</tbody></table></div>';
 }};

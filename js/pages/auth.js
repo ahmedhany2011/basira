@@ -16,7 +16,11 @@ window.BasiraPage = { init: function () {
     f.innerHTML = (t === 'signup' ? '<label for="name">الاسم</label><input id="name" autocomplete="name" required>' : '') +
       '<label for="email">البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="email" required>' +
       '<label for="pass">كلمة المرور</label><input id="pass" type="password" dir="ltr" autocomplete="' + (t === 'signup' ? 'new-password' : 'current-password') + '" required>' +
-      (t === 'signup' ? '<label for="grade">الصف الدراسي</label><select id="grade"><option value="1">الأول الثانوي</option><option value="2">الثاني الثانوي</option><option value="3">الثالث الثانوي</option></select>' +
+      (t === 'signup' ? '<label for="grade">الصف الدراسي</label><select id="grade">' +
+        '<option value="p4">الرابع الابتدائي</option><option value="p5">الخامس الابتدائي</option><option value="p6">السادس الابتدائي</option>' +
+        '<option value="e1">الأول الإعدادي</option><option value="e2">الثاني الإعدادي</option><option value="e3">الثالث الإعدادي</option>' +
+        '<option value="s1">الأول الثانوي</option><option value="s2">الثاني الثانوي</option><option value="s3">الثالث الثانوي</option>' +
+        '<option value="other">أخرى / لا أرغب في التحديد</option></select>' +
         '<label>المادة</label><input value="الرياضيات" disabled>' +
         '<label for="focus">الموضوع الذي تريد التدرب عليه</label><select id="focus">' + opts + '</select>' : '') +
       '<div style="margin-top:20px"><button class="btn" style="width:100%" type="submit">' + (t === 'signup' ? 'إنشاء الحساب' : 'دخول') + '</button></div>';

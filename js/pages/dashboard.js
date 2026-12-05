@@ -3,7 +3,7 @@ window.BasiraPage = { init: function () {
   var u = Store.current(), at = Store.attempts(), root = document.querySelector('#app .wrap');
   var an = Engine.analyze(at), m = an.mastery;
   if (!at.length) {
-    root.innerHTML = '<div class="page-head"><h1>أهلًا ' + UI.esc(u.name) + '</h1><p>لوحتك ما زالت فارغة. ابدأ باختبار تحديد المستوى (16 سؤالًا) لنرسم خريطة فهمك.</p></div>' +
+    root.innerHTML = '<div class="page-head"><h1>أهلًا ' + UI.esc(u.name) + '</h1><p>لوحتك ما زالت فارغة. ابدأ باختبار تحديد المستوى (سؤال لكل مفهوم) لنرسم خريطة فهمك.</p></div>' +
       '<div class="card empty"><div class="big">🧭</div><h2>ابدأ من هنا</h2><p class="mut">نحتاج محاولة واحدة على الأقل لتحليل الأخطاء وبناء المسار.</p>' +
       '<div class="row" style="justify-content:center"><a class="btn" href="quiz.html?mode=placement">اختبار تحديد المستوى</a><button class="btn ghost" id="demo">جرّب ببيانات تجريبية</button></div>' +
       '<p class="mut" style="font-size:.85rem;margin-top:16px">البيانات التجريبية مولّدة آليًا لعرض المنصة، وليست نتيجة طالب حقيقي، ويمكن حذفها في أي وقت.</p></div>';
