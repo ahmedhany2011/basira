@@ -1,102 +1,250 @@
-# بصيرة | BASIRA — From Mistakes to Understanding
+# BASIRA — بصيرة
 
-A smart learning platform for Egyptian secondary-school students. It does not stop at "right or wrong". It asks **why the student got it wrong** and which earlier concept is missing, then builds a personal learning path.
+> **ملخص بالعربية:** بَصيرة منصة تعليمية للرياضيات (الصف الأول الثانوي) لا تكتفي بتصحيح الإجابة، بل تحلّل *سبب* الخطأ: أي خطوة وقع فيها الطالب، ونوع الخطأ وثقته، وأي مفهوم أساسي سابق يحتاج إصلاحًا. هذا المستودع يحتوي محرّك التعلّم بلغة Python مع قاعدة بيانات SQLite، وخادم ويب يعرض الموقع نفسه ويقدّم واجهة JSON، ونظام حسابات حقيقي بجلسات آمنة. التشغيل بأمر واحد، والاختبارات الآلية مرفقة. النسخة تجريبية: كل الحسابات والبيانات وهمية.
 
-First version: **first-secondary maths** (order of operations, fractions, algebraic fractions, linear equations, powers). 8 connected concepts, 38 questions.
+BASIRA is a learning platform for Egyptian first-secondary maths. It does not
+stop at "right or wrong": it works out **why** an answer is wrong — which
+solution step broke, which of seven error types it is and how confident the
+evidence is — then tracks mastery per concept, picks the next question from that
+evidence, and rebuilds a personal learning path.
 
-## Run it
-
-No build step, no server, no install.
-
-1. Unzip.
-2. Double-click `index.html` (works from `file://` in Chrome, Edge, Firefox, Safari).
-
-Or serve the folder: `python3 -m http.server 8000` then open http://localhost:8000.
-
-**Publish:** the folder is already a static site.
-- GitHub Pages: push the folder to a repo, then Settings → Pages → deploy from branch `main`, folder `/ (root)`. A `.nojekyll` file is included.
-- Netlify: drag the folder into https://app.netlify.com/drop (publish directory = root, no build command).
-
-**Quick tour:** open `auth.html`, create an account (stored only in your browser), take the placement test, then visit *Error analysis*, *Concept map*, *Learning path* and *Progress*. On an empty dashboard, "Try with demo data" fills three generated sessions so you can see every page populated (clearly marked as demo, not a real student).
-
-## What it does
-
-| Page | File | What it shows |
-|---|---|---|
-| About | `index.html` | The idea, the problem, the student journey |
-| Sign up / in | `auth.html` | Accounts in `localStorage` only |
-| Dashboard | `dashboard.html` | Overall mastery, next step, per-concept mastery |
-| Quiz | `quiz.html` | Placement test (16 q), adaptive test (10 q), single-concept practice (6 q), instant feedback with error type |
-| Error analysis | `errors.html` | Errors by type, by concept, full mistake log with filter |
-| Concept map | `map.html` | Interactive SVG graph of concepts and prerequisites |
-| Learning path | `path.html` | Ordered steps, prerequisites first, with a reminder and example |
-| Progress | `progress.html` | Score per attempt, error frequency, before/after per concept, attempt history |
-
-## How it works
-
-All logic is plain JavaScript in `js/engine.js` (pure functions, easy to test).
-
-1. **Error classification (rule based).** Five categories: arithmetic slip, wrong law/formula, order of operations, concept misunderstanding, wrong solution step. Every wrong option in a multiple-choice question is written to model *one* specific mistake (for example `8 + 4 × 3 = 36` is an order-of-operations error), so the chosen option names the error. For typed answers the engine checks a table of known traps, then numeric rules: a sign flip is a step error, a near miss is an arithmetic slip, anything else is a concept error.
-2. **Mastery.** Per concept, a recency-weighted accuracy (newer answers count more, light prior toward 50%). A concept is *mastered* at ≥ 70% with at least 2 answers, *needs review* below 70%, *needs more testing* with one good answer, and *untested* with none.
-3. **Concept graph with prerequisites.** `data/concepts.json` lists each concept and its prerequisites (for example linear equations depend on algebraic expressions and fractions).
-4. **Gap analysis.** For every weak concept, the engine looks at all its prerequisites. A weak prerequisite is a *likely cause*. A prerequisite with little evidence is *to be tested*. The system does not assume the cause; it adds a diagnostic step first.
-5. **Learning path.** Weak concepts plus every non-mastered prerequisite beneath them, sorted by graph depth (foundations first), weakest first inside a layer. Each step is either *review and practice* or a *diagnostic test*.
-6. **Adaptive practice.** Questions are scored by concept weakness, difficulty near the student's level, and whether the student already answered them correctly (skipped) or wrongly (retested).
-7. **Progress.** Attempts are stored per account. The progress page compares the first and latest session for each concept.
-
-## How it was built
-
-- HTML, CSS and vanilla JavaScript. No framework, no dependency, no build.
-- Content lives in JSON: `data/concepts.json`, `data/questions.json`, `data/error_types.json`.
-- `data/data.js` is the same content as a script, so the site also works from `file://` (browsers block `fetch()` of local JSON). Regenerate it with `python3 tools/build_data.py`, which is the source of truth for the content.
-- The Cairo font is bundled in `assets/fonts` (no CDN, works offline). The interface is RTL (`dir="rtl"`, `lang="ar"`), with fractions and powers drawn in CSS.
-- The graph is generated SVG: layers by prerequisite depth, curved arrows, hover to highlight a concept's ancestors and dependents, click or Enter for details.
-- Accessible by keyboard, visible focus, `prefers-reduced-motion`, responsive down to phone width.
-- Tested in headless Chrome: every page loaded with seeded data, a full 16-question placement test driven through the UI, link check, console checked for errors (none).
-
-```
-index.html auth.html dashboard.html quiz.html errors.html map.html path.html progress.html
-css/   style.css fonts.css
-js/    store.js engine.js ui.js graph.js pages/*.js
-data/  concepts.json questions.json error_types.json data.js
-tools/ build_data.py
-assets/ fonts/ favicon.svg
-```
-
-## What is creative
-
-- **The concept map is a hypothesis tester, not a label.** A struggle with equations does not automatically blame fractions. The map marks a weak prerequisite as a likely cause (dashed orange arrow) and marks a thinly tested one as *needs an extra test*; the path then starts with a diagnostic question.
-- Error *type* matters more than the score: each type has a different cure.
-- Distractors double as the classifier, so classification is explainable and needs no model.
-- Honest by design: no claim of improvement before a real trial. The progress page says it only compares a student with themselves.
-
-## Challenges
-
-- **Arabic RTL with mathematics.** Equations are left-to-right inside right-to-left sentences. Math runs are isolated (`bdi`/`dir="ltr"`) and fractions are built in CSS, otherwise `x + 1` and its fraction bars come out mirrored.
-- **Local JSON and `file://`.** `fetch()` fails on `file://`, so content ships both as JSON and as a generated script.
-- **Classifying without a model.** Typed answers carry less information than choices. The trap table plus numeric rules cover common cases, but unknown wrong answers fall back to "concept misunderstanding" and can be wrong.
-- **Mastery from few answers.** A handful of questions is noisy, so one correct answer is only "needs more testing", never "mastered".
-
-## Limits and honest notes
-
-- Python/Streamlit/SQLite in the original plan were replaced by a browser-only version so it can be opened and hosted anywhere. The structure (modules, JSON data, rule-based engine) maps directly to the planned Python modules and can be ported.
-- Accounts and data live in the browser only. The password hash is a simple demo hash, not secure; a real version needs a server.
-- Only solution answers are analysed, not written steps, images or handwriting.
-- Questions were written for this prototype and should be reviewed against the official curriculum and tried with real students before any claim of accuracy.
+This repository is the Python build: the analysis engine, a SQLite data layer,
+a JSON API, real accounts, and the web front end served from the same origin.
 
 ---
 
-# القسم العربي
+## 1. What it does
 
-**بصيرة: من الخطأ إلى الفهم.** منصة تعليمية ذكية لطلاب الثانوي. بدل ما تقول للطالب «غلط» بس، بتحلل **ليه غلط** وأنهي مفهوم قبله ناقصه، وتبني له مسار تعلم شخصي. النسخة الأولى: رياضيات الصف الأول الثانوي (ترتيب العمليات، الكسور، الكسور الجبرية، المعادلات الخطية، الأسس).
+```
+student's answer + the step they point at
+              │
+              ▼
+   answer_analyzer      is it correct? which step went wrong? (sign flip, near
+              │         miss, left-to-right reading, known wrong values)
+              ▼
+   error_classifier     one of 7 codes with a confidence, e.g.
+              │         order_of_operations 0.90, sign_error 0.85,
+              │         prerequisite_gap 0.50–0.62, undetermined 0.35–0.45
+              ▼
+   attempts + error_records  (SQLite)
+              │
+              ▼
+   mastery_engine       score in [0,1] per concept, moves with each answer and
+              │         decays with time (half-life 21 days)
+              ▼
+   adaptive_engine      next question: weakest concept you are ready for, at a
+   recommendation       difficulty that matches, never a repeat → learning path,
+                        versioned, rebuilt after every session
+```
 
-**التشغيل:** فك الضغط وافتح `index.html` بالضغط المزدوج. مفيش تثبيت ولا سيرفر. للنشر: ارفع المجلد على GitHub Pages أو اسحبه على Netlify Drop.
+Every question in the seeded bank carries its own worked solution steps and its
+own tagged wrong answers, which is what makes step-level diagnosis possible
+without a model.
 
-**إزاي بتشتغل:**
-1. الطالب يعمل حساب (محفوظ في المتصفح فقط) ويحل اختبار تحديد المستوى.
-2. كل خطأ يتصنف بقواعد واضحة: خطأ حسابي، خطأ في القانون، خطأ في ترتيب العمليات، سوء فهم للمفهوم، خطأ في خطوات الحل.
-3. خريطة الفهم (رسم SVG تفاعلي) تعرض المفاهيم وعلاقاتها: أخضر متقن، برتقالي يحتاج مراجعة، أزرق يحتاج اختبارًا إضافيًا.
-4. النظام ما يفترضش السبب: لو ضعف المعادلات ممكن يكون سببه الكسور، فبيختبر الاحتمال ده الأول.
-5. مسار التعلم يرتب المراجعة: الأساسيات الأول وبعدين الأصعب، وصفحة التقدم تقارن نتايجك بين المحاولات.
+## 2. Architecture
 
-**ملحوظة:** التحليل مبني على قواعد وليس نموذج ذكاء اصطناعي، ولا ندّعي تحسنًا فعليًا قبل تجربة حقيقية مع طلاب.
+```
+browser (Arabic RTL site)
+   │  same origin, no CORS
+   ▼
+waitress  ──►  basira_server/app.py   WSGI app
+                   ├── /api/*        JSON API, session cookie required
+                   └── everything else → site/  (static files)
+                        │
+                        ▼
+                basira_server/service.py   students, attempts, map, path, progress
+                        │
+                        ▼
+                basira_engine (this repo: basira-engine/)
+                   ├── answer_analyzer / error_classifier
+                   ├── mastery_engine / adaptive_engine / recommendation
+                   └── db.py  ──►  SQLite (WAL)
+```
+
+| Layer | Files | Responsibility |
+| --- | --- | --- |
+| Web | `basira_server/app.py`, `server.py` | WSGI routing, auth gate, static files, security headers |
+| Auth | `basira_server/auth.py` | PBKDF2 passwords, session tokens, rate limiting |
+| Domain glue | `basira_server/service.py` | resolves the signed-in student, calls the engine, shapes JSON |
+| Engine | `basira-engine/basira_engine/` | correctness, diagnosis, mastery, selection, paths |
+| Data | `basira_engine/db.py`, `schema.sql` | 10 tables, all SQL in one module |
+| Front end | `site/` | the site; `site/js/api.js` switches it to the API |
+
+The front end is the same static site that runs on GitHub Pages, plus one
+adapter: served by this server, `site/js/api.js` detects the API and routes
+accounts, the quiz, and the analysis pages through it. Opened as a plain file,
+the adapter stays off and the site falls back to `localStorage`, so nothing
+breaks for the static deployment.
+
+## 3. Run it locally
+
+Requirements: Python 3.9+. One dependency (waitress). Nothing else.
+
+```bash
+# 1. get the code
+cd basira-python            # the folder you extracted
+
+# 2. install the one dependency
+python3 -m pip install -r requirements.txt
+
+# 3. run
+python3 -m basira_server --db basira.sqlite3 --port 8000
+
+# 4. open
+#    http://127.0.0.1:8000/
+```
+
+The database file is created and seeded on first start (8 concepts, 10
+prerequisite edges, 48 questions, 2 demo accounts). The engine is found
+automatically in `basira-engine/`; set `BASIRA_ENGINE=/path` to point elsewhere.
+
+Options: `--db`, `--port`, `--host` (`0.0.0.0` to expose on the LAN), `--site`,
+`--threads`, `--no-signup`.
+
+Reset everything: delete `basira.sqlite3` and start again.
+
+### Demo accounts
+
+| email | password | history |
+| --- | --- | --- |
+| `demo@basira.example` | `basira-demo-2026` | mixed performance, several error types |
+| `demo2@basira.example` | `basira-demo-2026` | stronger performance |
+
+Both are created on first start, marked as demo accounts, and the site shows a
+banner on every page saying the accounts and data are fake. Self-serve signup
+creates further demo accounts unless you run with `--no-signup`.
+
+## 4. Tests
+
+Four suites, no network needed. Run them from the project root.
+
+```bash
+# engine: 288 unit tests (analysis, classification, mastery, selection, paths, schema)
+cd basira-engine && python3 -m pip install -r requirements.txt && python3 -m pytest && cd ..
+
+# auth + access control: 32 checks (cookies, isolation, hashes, headers, traversal)
+python3 tools/auth_check.py
+
+# end-to-end: login → question → diagnosis → SQLite → mastery → path rebuild
+python3 tools/e2e_check.py
+
+# UI: headless Chrome against a running server (start the server first)
+python3 -m basira_server --db /tmp/ui.sqlite3 --port 8150 &
+PORT=8150 node tools/ui_check.mjs
+```
+
+What the checks prove:
+
+- **`tools/auth_check.py`** — anonymous requests are refused; login sets an
+  `HttpOnly; SameSite=Lax` cookie; logout kills the session; a second account
+  gets `403` on the first account's attempts, map, path, progress and submit; a
+  forged cookie gets `401`; passwords are stored as PBKDF2 hashes with unique
+  salts; the ninth bad login is rate limited; pages carry CSP, `nosniff` and
+  `DENY`; `../` traversal is refused.
+- **`tools/e2e_check.py`** — a wrong answer returns a diagnosis with a
+  confidence; the attempt and its error record land in SQLite; mastery moves;
+  the learning path rebuilds to a new version.
+- **`tools/ui_check.mjs`** — the served pages run in server mode, login works,
+  the quiz renders an engine question and shows the engine's diagnosis, and the
+  analysis pages render, with zero console errors.
+
+## 5. API
+
+All JSON. Session cookie required except where marked public.
+
+| Method | Path | What it returns |
+| --- | --- | --- |
+| GET | `/api/health` | public: status, counts, demo flag |
+| GET | `/api/content` | public: 8 concepts in teaching order, 7 error codes |
+| POST | `/api/auth/register` | creates a demo account, sets the session cookie |
+| POST | `/api/auth/login` | checks the password, sets the session cookie |
+| POST | `/api/auth/logout` | deletes the session, clears the cookie |
+| GET | `/api/auth/me` | the signed-in user and their student id |
+| GET | `/api/students/{id}` | student, attempt count, average mastery |
+| GET | `/api/students/{id}/next` | next adaptive question (`?concept=C03`) |
+| POST | `/api/students/{id}/attempts` | correctness, diagnosis + confidence, mastery, feedback, next question |
+| GET | `/api/students/{id}/attempts` | stored attempts with error codes |
+| GET | `/api/students/{id}/map` | concept map: mastery, level, prerequisites, readiness |
+| GET | `/api/students/{id}/path` | active learning path |
+| POST | `/api/students/{id}/path` | rebuild the path (new version) |
+| GET | `/api/students/{id}/progress` | accuracy, mastery, error profile, recent attempts |
+
+`{id}` must be the caller's own student; anything else is `403`. The answer key
+(`correct_answer`, the trap table) never leaves the server.
+
+```bash
+curl -s -c /tmp/b.jar -X POST localhost:8000/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"demo@basira.example","password":"basira-demo-2026"}'
+
+curl -s -b /tmp/b.jar localhost:8000/api/students/1/next
+
+curl -s -b /tmp/b.jar -X POST localhost:8000/api/students/1/attempts \
+  -H 'Content-Type: application/json' \
+  -d '{"question_id":"Q-INT-001","answer":"10"}'
+```
+
+## 6. Security
+
+- Passwords: PBKDF2-HMAC-SHA256, 260,000 iterations, 16-byte per-user salt.
+- Sessions: 256-bit random token in SQLite, `HttpOnly; SameSite=Lax` cookie,
+  `Secure` over HTTPS, 7-day expiry, deleted on logout.
+- Access control: one student per account, ownership checked on every route.
+- Rate limiting: 8 failed logins per IP+email per 10 minutes.
+- Headers: CSP, `X-Content-Type-Options`, `X-Frame-Options: DENY`,
+  `Referrer-Policy`; JSON is `no-store`; 64 KB body cap.
+- The browser never validates a password; the server decides.
+
+## 7. Hosting it free
+
+SQLite needs a disk that survives a restart, which narrows the free options.
+
+| Host | Free tier | Sleep | Disk survives | Card |
+| --- | --- | --- | --- | --- |
+| **PythonAnywhere** (recommended) | 1 web app, 1 worker, 512 MiB | always on | **yes** | no |
+| Render | 1 web service, 512 MB | sleeps after 15 min, ~1 min cold start | no (no disk on free) | no |
+| Koyeb | 1 service, 512 MB | stays up | unclear | yes |
+| Hugging Face Spaces | CPU Space | sleeps | no (ephemeral) | no |
+
+Deploying to PythonAnywhere: upload the folder, create a manual-config web app,
+point its WSGI file at `wsgi.py` (`from wsgi import application`), set
+`BASIRA_DB` to a path on the disk, and map `/static` to `site/`. The free URL is
+`https://<username>.pythonanywhere.com`; a free web app expires after a month
+unused, so it needs a click to renew.
+
+## 8. Layout
+
+```
+basira-python/
+├── basira_server/        web layer
+│   ├── app.py            WSGI routing, auth gate, static files
+│   ├── auth.py           users, PBKDF2, sessions, rate limit
+│   ├── service.py        engine calls and JSON shaping
+│   ├── server.py         waitress runner, demo seeding
+│   ├── demo_seed.py      demo accounts and their scripted history
+│   └── __main__.py       CLI
+├── basira-engine/        the learning engine (288 tests)
+│   ├── basira_engine/    analyzer, classifier, mastery, selection, paths, db
+│   ├── tests/
+│   └── data/ concepts.json, concept_relations.json, questions/*.json
+├── site/                 the front end (Arabic RTL) + js/api.js adapter
+├── tools/                auth_check.py, e2e_check.py, ui_check.mjs
+├── wsgi.py               WSGI entry point for shared hosting
+├── requirements.txt      waitress
+└── README.md
+```
+
+## 9. Known limits
+
+- Demo only: no real student records, and none should be added.
+- The classifier is rule based. It is right about the seeded traps and the
+  three signals; it cannot read a free-form solution that takes an unusual
+  route. `Analysis.signals` and the per-step checks are the hook for a model
+  later.
+- Content: one variable, powers the parser accepts, 48 questions — enough for a
+  demo and a full path, not for a term.
+- The analysis pages still draw their charts with the site's own JavaScript
+  engine (their data comes from the server); only the quiz uses the Python
+  engine for selection and diagnosis.
+- No CSRF token: `SameSite=Lax` plus JSON-only POSTs is the demo mitigation.
+- No email verification or password reset.
