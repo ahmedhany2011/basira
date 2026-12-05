@@ -288,6 +288,13 @@ ok('assistant shows the steps', A.reply('2 + 3 * 4', {}).text.indexOf('الخط�
 eq('assistant refuses what it cannot solve', A.reply('2x + 3y', {}).kind, 'fallback');
 eq('assistant checks an answer against the question',
   A.reply('7/12', { question: q10 }).intent, 'check');
+eq('Arabic-phrased linear equation', SV.solve('حل المعادلة 3س + 5 = 20').answer, 'x = 5');
+ok('Arabic-phrased simplify', SV.solve('بسط المقدار 2س + 3س - 4').answer.indexOf('5x') === 0);
+eq('Arabic "يساوي" reads as equals', SV.solve('3س + 5 يساوي 20').answer, 'x = 5');
+ok('Arabic-Indic digits', SV.solve('٢/٣ + ١/٦').answer.indexOf('5/6') >= 0);
+eq('an Arabic question is not treated as maths', SV.looksMathy('اشرحلي الكسور'), false);
+eq('assistant solves Arabic-phrased maths', A.reply('حل المعادلة 3س + 5 = 20', {}).intent, 'solve');
+eq('assistant solves Arabic-phrased simplify', A.reply('بسط المقدار 2س + 3س - 4', {}).intent, 'solve');
 
 /* -------------------------------------------------------------- report */
 console.log('\n' + (failures.length ? 'FAILURES:' : 'all tests passed'));
