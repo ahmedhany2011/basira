@@ -26,7 +26,7 @@ window.BasiraPage = { init: function (act) {
   '<div class="legend" style="flex-direction:column;font-size:1rem;gap:10px">' +
   '<span><i class="dot" style="background:#22c55e"></i>أخضر: مفهوم متقن</span><span><i class="dot" style="background:#f59e0b"></i>برتقالي: يحتاج مراجعة</span><span><i class="dot" style="background:#3b82f6"></i>أزرق: يحتاج اختبارًا إضافيًا (سبب محتمل)</span><span><i class="dot" style="background:#64748b"></i>رمادي: لم يُختبر بعد</span></div></div></div></section>' +
 
-  '<section style="margin-top:56px"><div class="page-head"><h2>موضوعات النسخة الأولى</h2><p>الصف الأول الثانوي، رياضيات: 8 مفاهيم مترابطة و38 سؤالًا.</p></div>' +
+  '<section style="margin-top:56px"><div class="page-head"><h2>موضوعات النسخة الأولى</h2><p>رياضيات لكل المراحل: 8 مفاهيم مترابطة و38 سؤالًا، وأساسيات الجبر المدرسي.</p></div>' +
   '<div class="row">' + Engine.data.concepts.map(function (c) { return '<span class="badge st-probe">' + c.name + '</span>'; }).join('') + '</div></section>' +
   '<p class="notice" style="margin-top:40px">لا ندّعي تحسنًا فعليًا قبل تجربة حقيقية مع طلاب. المنصة تقيس التغير بين محاولات الطالب نفسه فقط، والتصنيف يعتمد على قواعد واضحة وليس نموذج ذكاء اصطناعي.</p>';
 }};

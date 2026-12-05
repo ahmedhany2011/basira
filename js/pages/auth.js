@@ -34,4 +34,12 @@ window.BasiraPage = { init: function () {
   document.getElementById('t-in').onclick = function () { show('signin'); };
   document.getElementById('t-up').onclick = function () { show('signup'); };
   show(tab);
+  // a remembered address from a previous visit, so signing back in is one step
+  var mem = Store.remembered ? Store.remembered() : null;
+  if (mem && tab === 'signin') {
+    var e = document.getElementById('email');
+    if (e) { e.value = mem; var ps = document.getElementById('pass'); if (ps) ps.focus(); }
+    msg.className = 'msg ok';
+    msg.textContent = 'مرحبًا بعودتك. الحساب محفوظ في هذا المتصفح: اكتب كلمة المرور فقط.';
+  }
 }};

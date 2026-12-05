@@ -31,7 +31,7 @@ window.BasiraPage = { init: function () {
       '<div class="row"><button class="btn" id="pr">طباعة / حفظ PDF</button><a class="btn ghost" href="progress.html">متابعة التقدم</a></div></div>' +
 
     '<div class="report" id="rep">' +
-      '<div class="rhead"><div><h2>بَصيرة · تقرير تقدم الطالب</h2><p class="mut">من الخطأ إلى الفهم · نسخة تجريبية للرياضيات (الصف الأول الثانوي)</p></div>' +
+      '<div class="rhead"><div><h2>بَصيرة · تقرير تقدم الطالب</h2><p class="mut">من الخطأ إلى الفهم · نسخة تجريبية للرياضيات</p></div>' +
         '<div class="rmeta"><b>' + UI.esc(u.name) + '</b><span>' + UI.esc(u.email) + '</span><span>' + today + '</span></div></div>' +
 
       '<div class="rstats">' +
