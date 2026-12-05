@@ -12,12 +12,22 @@ window.BasiraPage = { init: function () {
     return;
   }
   var rev = path.filter(function (p) { return p.kind === 'review'; }).length;
-  root.innerHTML = head + '<div class="notice" style="margin-bottom:18px">' + path.length + ' خطوات: ' + rev + ' مراجعة و' + (path.length - rev) + ' اختبارات تشخيصية. بعد إنهاء الخطوات حلّ <a href="quiz.html?mode=adaptive">اختبارًا متكيّفًا</a> ليقارن النظام نتيجتك بالسابق.</div>' +
+  var rep = path.filter(function (p) { return p.kind === 'repair'; }).length;
+  var LABEL = { review: 'مراجعة وتدريب', probe: 'اختبار تشخيصي', repair: 'إصلاح أساس مؤكد' };
+  var BTN = { review: 'ابدأ التدريب', probe: 'ابدأ الاختبار التشخيصي', repair: 'أصلح الأساس أولًا' };
+  root.innerHTML = head + '<div class="notice" style="margin-bottom:18px">' + path.length + ' خطوات: ' + rev + ' مراجعة' + (rep ? '، ' + rep + ' إصلاح أساس أكده التشخيص' : '') + '، و' + (path.length - rev - rep) + ' اختبارات تشخيصية. بعد إنهاء الخطوات حلّ <a href="quiz.html?mode=adaptive">اختبارًا متكيّفًا</a> ليقارن النظام نتيجتك بالسابق.</div>' +
     '<div class="stack">' + path.map(function (p) {
-      var c = E.concepts[p.concept], label = p.kind === 'review' ? 'مراجعة وتدريب' : 'اختبار تشخيصي';
-      return '<div class="card pstep ' + p.kind + '"><div class="pnum">' + p.n + '</div><div><div class="row" style="justify-content:space-between"><h3 style="margin:0">' + c.name + '</h3><span>' + UI.badge(p.status) + ' <span class="badge st-untested">' + label + '</span></span></div>' +
+      var c = E.concepts[p.concept], label = LABEL[p.kind] || LABEL.probe;
+      return '<div class="card pstep ' + p.kind + '"><div class="pnum">' + p.n + '</div><div><div class="row" style="justify-content:space-between"><h3 style="margin:0">' + c.name + '</h3><span>' + UI.badge(p.status) + ' <span class="badge ' + (p.kind === 'repair' ? 'st-repair' : 'st-untested') + '">' + label + '</span></span></div>' +
         '<p class="mut" style="margin:6px 0">' + UI.esc(p.why) + '</p>' +
         '<p style="margin:6px 0"><b>تذكّر:</b> ' + UI.rich(c.tip) + '</p><div class="example">' + UI.mathBlock(c.example) + '</div>' +
-        '<div class="row"><a class="btn small ' + (p.kind === 'review' ? 'orange' : '') + '" href="quiz.html?mode=concept&concept=' + p.concept + '">' + (p.kind === 'review' ? 'ابدأ التدريب' : 'ابدأ الاختبار التشخيصي') + '</a><a class="btn small ghost" href="map.html?c=' + p.concept + '">على الخريطة</a></div></div></div>';
+        '<div class="row"><a class="btn small ' + (p.kind === 'review' ? 'orange' : p.kind === 'repair' ? 'repair' : '') + '" href="quiz.html?mode=concept&concept=' + p.concept + '">' + (BTN[p.kind] || BTN.probe) + '</a><a class="btn small ghost" href="map.html?c=' + p.concept + '">على الخريطة</a></div></div></div>';
     }).join('') + '</div>';
+
+  var asst = document.createElement('div');
+  root.appendChild(asst);
+  if (window.Assistant) {
+    Assistant.mount(asst, { path: path, concept: path[0].concept },
+      ['ماذا أذاكر بعد ذلك؟', 'اشرح المفهوم', 'ما الأساس الذي أحتاجه؟', 'مثال']);
+  }
 }};

@@ -14,9 +14,15 @@ window.BasiraPage = { init: function () {
   var ec = Engine.errorCounts(at), top = Object.keys(ec).sort(function (a, b) { return ec[b] - ec[a]; })[0];
   var path = Engine.buildPath(an), first = path[0];
   var demo = at.some(function (a) { return a.demo; });
+  var eq = Engine.evidenceQuality(at), confGaps = 0;
+  an.gaps.forEach(function (g) { confGaps += g.confirmed.length; });
   var focus = Engine.concepts[u.focus];
   root.innerHTML = '<div class="page-head"><h1>أهلًا ' + UI.esc(u.name) + '</h1><p>هذه صورة سريعة عن فهمك اليوم.' + (focus ? ' هدفك المعلن: ' + focus.name + '.' : '') + '</p></div>' +
     (demo ? '<p class="notice" style="margin-bottom:18px">أنت ترى بيانات تجريبية مولّدة آليًا. <button class="btn small ghost" id="reset">احذفها وابدأ من الصفر</button></p>' : '') +
+    ((confGaps || eq.undetermined) ? '<p class="notice" style="margin-bottom:18px">' +
+      (confGaps ? 'التشخيص أكد أن ' + confGaps + ' علاقة صعوبة سببها فجوة في أساس أسبق. ' : '') +
+      (eq.undetermined ? eq.undetermined + ' خطأ لم نحدد نوعه بعد، وسنسأل أسئلة أكثر قبل الحكم. ' : '') +
+      '<a href="errors.html">تفاصيل الأدلة</a></p>' : '') +
     '<div class="grid g4">' +
     '<div class="card stat"><b style="color:var(--blue2)">' + (Engine.overall(m) == null ? '—' : Engine.overall(m) + '%') + '</b><span>مستوى الإتقان العام</span></div>' +
     '<div class="card stat"><b style="color:var(--green)" dir="ltr">' + mastered + ' / ' + ids.length + '</b><span>مفاهيم متقنة</span></div>' +
