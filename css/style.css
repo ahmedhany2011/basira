@@ -240,3 +240,12 @@ th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--line)}th{c
 .asst-a p:last-child{margin:0}
 .asst-f{display:flex;gap:8px;margin:0}
 .asst-f input{flex:1;min-width:0}
+
+/* ---------- assistant chat page ---------- */
+.chat{display:flex;flex-direction:column;gap:12px}
+.chat-log{display:flex;flex-direction:column;gap:10px;height:min(56vh,520px);overflow:auto;padding:6px 2px}
+.chat-log .asst-a,.chat-log .asst-u{max-width:min(92%,760px)}
+.chat-chips{margin:0}
+.chat-form{display:flex;gap:8px;margin:0}
+.chat-form input{flex:1;min-width:0}
+@media (max-width:640px){.chat-log{height:58vh}}
