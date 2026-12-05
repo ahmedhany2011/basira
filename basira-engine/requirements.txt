@@ -1,0 +1,3 @@
+# runtime: standard library only (sqlite3 is bundled with Python)
+# tests:
+pytest>=7.4
