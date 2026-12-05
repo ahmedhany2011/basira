@@ -41,14 +41,45 @@ function ans(qid, concept, correct, extra) {
 
 /* ---------------------------------------------------------------- data */
 group('1. data integrity');
-ok('38 questions', E.data.questions.length === 38, E.data.questions.length);
-ok('8 concepts', E.data.concepts.length === 8, E.data.concepts.length);
+ok('at least 100 questions', E.data.questions.length >= 100, E.data.questions.length);
+ok('17 concepts', E.data.concepts.length === 17, E.data.concepts.length);
+const BANDS = ['primary', 'prep', 'secondary'];
+ok('every concept has a known band', E.data.concepts.every(c => BANDS.indexOf(c.band) >= 0));
+ok('every question has a known band', E.data.questions.every(q => BANDS.indexOf(q.band) >= 0));
+ok('every question level is 1..4', E.data.questions.every(q => q.level >= 1 && q.level <= 4));
+ok('every concept has at least 3 questions', E.data.concepts.every(c => E.data.questions.filter(q => q.concept === c.id).length >= 3));
+ok('every concept has 2 difficulty levels', E.data.concepts.every(c =>
+  new Set(E.data.questions.filter(q => q.concept === c.id).map(q => q.level)).size >= 2));
+ok('every band has questions', BANDS.every(b => E.data.questions.some(q => q.band === b)));
+ok('every concept is reachable in some band', E.data.concepts.every(c => E.data.questions.some(q => q.concept === c.id)));
+ok('no cycles in prerequisites', (function () {
+  const seen = {}, stack = {};
+  function visit(id) { if (stack[id]) return false; if (seen[id]) return true; stack[id] = 1;
+    for (const p of E.concepts[id].prereqs) if (!visit(p)) return false;
+    delete stack[id]; seen[id] = 1; return true; }
+  return E.data.concepts.every(c => visit(c.id));
+})());
+ok('every concept appears in the path graph', E.data.concepts.every(c => E.depth(c.id) >= 0));
 const KINDS = ['concept', 'law', 'arith', 'order', 'sign'];
 ok('every question has steps', E.data.questions.every(q => q.steps && q.steps.length >= 1));
 ok('every step has a known kind', E.data.questions.every(q => q.steps.every(s => KINDS.indexOf(s.kind) >= 0)));
 ok('every question has at least one non-concept step', E.data.questions.every(q => q.steps.some(s => s.kind !== 'concept')));
 ok('mcq: exactly one correct option', E.data.questions.filter(q => q.type === 'mcq').every(q =>
   q.options.length === q.errors.length && q.errors.filter(e => e === null).length === 1 && q.errors[q.answer] === null));
+/* level practice: the picker mode returns questions of the requested band and difficulty */
+(function () {
+  const b = E.pick('level', [], { band: 'primary', level: 1, count: 8 });
+  ok('level practice returns 8 questions', b.length === 8, b.length);
+  ok('level practice respects the band', b.every(q => q.band === 'primary'), b.map(q => q.band));
+  ok('level practice respects the difficulty', b.every(q => q.level === 1), b.map(q => q.level));
+  const p3 = E.pick('level', [], { band: 'prep', level: 3, count: 8 });
+  ok('a harder level returns that level', p3.length === 8 && p3.every(q => q.band === 'prep'), p3.map(q => q.band + q.level));
+  ok('an empty band widens instead of returning nothing', E.pick('level', [], { band: 'secondary', level: 1, count: 8 }).length === 8);
+  const pl = E.pick('placement', []);
+  ok('placement covers every concept once', pl.length === E.data.concepts.length, pl.length);
+  ok('placement has no duplicate concept', new Set(pl.map(q => q.concept)).size === pl.length);
+})();
+
 eq('error codes', Object.keys(E.data.errorTypes).sort().join(','),
   'arith,concept,law,order,prereq,sign,undetermined');
 ok('prerequisites exist', E.data.concepts.every(c => c.prereqs.every(p => !!E.concepts[p])));
