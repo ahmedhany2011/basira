@@ -1,0 +1,74 @@
+[
+  {
+    "id": "C01",
+    "slug": "integer_operations",
+    "name_ar": "العمليات على الأعداد الصحيحة",
+    "name_en": "Operations on integers",
+    "description_ar": "الجمع والطرح والضرب والقسمة على الأعداد الصحيحة الموجبة والسالبة، والقيمة المطلقة.",
+    "difficulty": 1,
+    "sort_order": 10
+  },
+  {
+    "id": "C02",
+    "slug": "order_of_operations",
+    "name_ar": "ترتيب العمليات",
+    "name_en": "Order of operations",
+    "description_ar": "تنفيذ العمليات داخل الأقواس أولاً ثم الأسس ثم الضرب والقسمة ثم الجمع والطرح.",
+    "difficulty": 1,
+    "sort_order": 20
+  },
+  {
+    "id": "C03",
+    "slug": "fractions",
+    "name_ar": "الكسور",
+    "name_en": "Fractions",
+    "description_ar": "جمع وطرح وضرب وقسمة الكسور الاعتيادية وتبسيطها.",
+    "difficulty": 2,
+    "sort_order": 30
+  },
+  {
+    "id": "C04",
+    "slug": "powers",
+    "name_ar": "القوى",
+    "name_en": "Powers",
+    "description_ar": "معنى الأس، وقيمة القوة، وإشارة القوة، وأس الصفر.",
+    "difficulty": 2,
+    "sort_order": 40
+  },
+  {
+    "id": "C05",
+    "slug": "exponent_laws",
+    "name_ar": "قوانين الأسس",
+    "name_en": "Exponent laws",
+    "description_ar": "ضرب وقسمة القوى ذات الأساس نفسه، وقوة القوة، وقوة حاصل الضرب.",
+    "difficulty": 3,
+    "sort_order": 50
+  },
+  {
+    "id": "C06",
+    "slug": "algebraic_expressions",
+    "name_ar": "المقادير الجبرية",
+    "name_en": "Algebraic expressions",
+    "description_ar": "تجميع الحدود المتشابهة، وفك الأقواس، وحساب قيمة المقدار.",
+    "difficulty": 2,
+    "sort_order": 60
+  },
+  {
+    "id": "C07",
+    "slug": "algebraic_fractions",
+    "name_ar": "الكسور الجبرية",
+    "name_en": "Algebraic fractions",
+    "description_ar": "تبسيط الكسور الجبرية بالتحليل والاختصار وجمع الكسور الجبرية.",
+    "difficulty": 3,
+    "sort_order": 70
+  },
+  {
+    "id": "C08",
+    "slug": "linear_equations",
+    "name_ar": "المعادلات الخطية",
+    "name_en": "Linear equations",
+    "description_ar": "حل معادلات من الدرجة الأولى في متغير واحد بخطوات متوازنة.",
+    "difficulty": 3,
+    "sort_order": 80
+  }
+]

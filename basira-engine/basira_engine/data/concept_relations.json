@@ -1,0 +1,12 @@
+[
+  {"concept_id": "C02", "prerequisite_id": "C01", "strength": 0.9},
+  {"concept_id": "C03", "prerequisite_id": "C01", "strength": 0.8},
+  {"concept_id": "C04", "prerequisite_id": "C01", "strength": 0.7},
+  {"concept_id": "C06", "prerequisite_id": "C01", "strength": 0.9},
+  {"concept_id": "C06", "prerequisite_id": "C02", "strength": 0.8},
+  {"concept_id": "C05", "prerequisite_id": "C04", "strength": 1.0},
+  {"concept_id": "C07", "prerequisite_id": "C03", "strength": 0.8},
+  {"concept_id": "C07", "prerequisite_id": "C06", "strength": 1.0},
+  {"concept_id": "C08", "prerequisite_id": "C01", "strength": 0.9},
+  {"concept_id": "C08", "prerequisite_id": "C06", "strength": 1.0}
+]
