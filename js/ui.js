@@ -7,7 +7,8 @@
     ['errors.html', 'تحليل الأخطاء', 'errors'],
     ['map.html', 'خريطة الفهم', 'map'],
     ['path.html', 'مسار التعلم', 'path'],
-    ['progress.html', 'التقدم', 'progress']
+    ['progress.html', 'التقدم', 'progress'],
+    ['report.html', 'التقرير', 'report']
   ];
   var STATUS = {
     mastered: { label: 'متقن', cls: 'st-mastered', color: '#22c55e' },

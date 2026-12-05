@@ -1,6 +1,7 @@
 /* Store: accounts, session and attempts, all in localStorage (no server). */
 (function () {
   var K_USERS = 'basira.users', K_SESSION = 'basira.session', K_ATT = 'basira.attempts.';
+  var LEGACY = { step: 'sign' };   // answers saved by the first version of the site
 
   function read(key, fallback) {
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -19,6 +20,23 @@
     return h1.toString(16) + h2.toString(16);
   }
   function norm(email) { return String(email || '').trim().toLowerCase(); }
+
+  /* Answers saved before step-based analysis carry no step, no confidence and the retired
+     "step" code. Bring them to the current shape so old attempts keep working. */
+  function migrate(list) {
+    var changed = false;
+    (list || []).forEach(function (at) {
+      (at.answers || []).forEach(function (a) {
+        if (a.err && LEGACY[a.err]) { a.err = LEGACY[a.err]; changed = true; }
+        if (a.confidence === undefined) { a.confidence = a.correct ? 'high' : 'low'; changed = true; }
+        if (a.step === undefined) { a.step = null; changed = true; }
+        if (a.basis === undefined) { a.basis = 'answer'; changed = true; }
+        if (a.prereqConfirmed === undefined) { a.prereqConfirmed = null; changed = true; }
+        if (a.prereqRuledOut === undefined) { a.prereqRuledOut = null; changed = true; }
+      });
+    });
+    return { list: list || [], changed: changed };
+  }
 
   var Store = {
     register: function (o) {
@@ -48,7 +66,10 @@
     },
     attempts: function () {
       var u = Store.current();
-      return u ? read(K_ATT + u.email, []) : [];
+      if (!u) return [];
+      var m = migrate(read(K_ATT + u.email, []));
+      if (m.changed) write(K_ATT + u.email, m.list);
+      return m.list;
     },
     addAttempt: function (a) {
       var u = Store.current(); if (!u) return;
@@ -62,7 +83,9 @@
       try { localStorage.removeItem(K_ATT + u.email); } catch (e) {}
     },
     /* Demo data: three scripted sessions so the analysis pages have something to show.
-       Marked mode:'demo' so the UI can say it is not a real student. */
+       Marked mode:'demo' so the UI can say it is not a real student.
+       Each wrong answer carries the step a student would have pointed at, and the
+       diagnostic outcome that followed, so the new analysis pages have real evidence to read. */
     seedDemo: function () {
       var u = Store.current(); if (!u) return;
       var Q = window.BASIRA_DATA.questions;
@@ -74,31 +97,70 @@
         { arith: .95, order: .7, frac: .4, pow: .9, powlaws: .7, alg: .7, algfrac: .2, lineq: .35 },
         { arith: .95, order: .85, frac: .6, pow: .9, powlaws: .85, alg: .8, algfrac: .3, lineq: .5 }
       ];
-      var pref = { order: 'order', frac: 'law', algfrac: 'law', lineq: 'step', powlaws: 'law', alg: 'law' };
+      // the error a student of this profile tends to make on this concept
+      var pref = {
+        arith: ['sign', 'arith'], order: ['order', 'arith'], frac: ['law', 'arith'],
+        pow: ['law', 'concept'], powlaws: ['law', 'concept'], alg: ['law', 'sign'],
+        algfrac: ['law', 'concept'], lineq: ['sign', 'law']
+      };
+      var CON = window.BASIRA_DATA.concepts, pre = {};
+      CON.forEach(function (c) { pre[c.id] = c.prereqs; });
       var day = 86400000, now = Date.now(), list = [];
       prof.forEach(function (p, si) {
         var cnt = {}, k = si === 0 ? 3 : 2;
-        var picks = Q.filter(function (q, i) {
+        var picks = Q.filter(function (q) {
           cnt[q.concept] = (cnt[q.concept] || 0) + 1;
           return (cnt[q.concept] + si) % 5 < k;
         });
         var answers = picks.map(function (q) {
-          var ok = rnd() < p[q.concept], given, err = null;
+          var ok = rnd() < p[q.concept], given, err = null, a;
           if (q.type === 'mcq') {
             if (ok) given = q.answer;
             else {
               var wrong = q.options.map(function (_, i) { return i; }).filter(function (i) { return i !== q.answer; });
-              var pf = wrong.filter(function (i) { return q.errors[i] === pref[q.concept]; });
+              var pf = wrong.filter(function (i) { return q.errors[i] === pref[q.concept][0]; });
               var from = (pf.length && rnd() < .7) ? pf : wrong;
               given = from[Math.floor(rnd() * from.length)];
               err = q.errors[given];
             }
-            return { qid: q.id, concept: q.concept, correct: ok, given: q.options[given], err: err };
+            a = { qid: q.id, concept: q.concept, correct: ok, given: q.options[given], err: err };
+          } else {
+            var traps = Object.keys(q.traps);
+            if (ok) { given = q.answer; err = null; }
+            else { given = traps[Math.floor(rnd() * traps.length)]; err = q.traps[given]; }
+            a = { qid: q.id, concept: q.concept, correct: ok, given: given, err: err };
           }
-          var traps = Object.keys(q.traps);
-          if (ok) return { qid: q.id, concept: q.concept, correct: true, given: q.answer, err: null };
-          var g = traps[Math.floor(rnd() * traps.length)];
-          return { qid: q.id, concept: q.concept, correct: false, given: g, err: q.traps[g] };
+          if (ok) { a.confidence = 'high'; a.basis = 'answer'; a.step = null; a.prereqConfirmed = null; a.prereqRuledOut = null; return a; }
+
+          // a weak prerequisite drags the concept down: that is what a diagnostic would confirm
+          var weakPre = (pre[q.concept] || []).filter(function (x) { return p[x] != null && p[x] < .5; });
+          var asPrereq = weakPre.length && rnd() < .55;
+          var kinds = pref[q.concept];
+          var stepIdx = null;
+          if (!asPrereq && rnd() < .75) {
+            for (var i = 0; i < q.steps.length; i++) { if (q.steps[i].kind === err) { stepIdx = i; break; } }
+            if (stepIdx == null) stepIdx = q.steps.length > 1 ? 1 : 0;
+          }
+          var st = stepIdx == null ? null : q.steps[stepIdx];
+          a.step = st ? { index: stepIdx, id: st.id, text: st.text, math: st.math, kind: st.kind, source: 'list' } : null;
+          a.hypothesis = asPrereq ? (kinds[0]) : err;
+          if (asPrereq) {
+            var t = weakPre[Math.floor(rnd() * weakPre.length)];
+            a.err = 'prereq';
+            a.confidence = 'high';
+            a.basis = a.step ? 'step' : 'answer';
+            a.prereqConfirmed = t;
+            a.prereqRuledOut = null;
+            a.diag = { concept: t, qid: null, correct: false, reason: 'prereq' };
+          } else {
+            a.err = err || 'undetermined';
+            a.confidence = a.step ? 'high' : (err ? 'medium' : 'low');
+            a.basis = a.step ? 'step' : 'answer';
+            a.prereqConfirmed = null;
+            a.prereqRuledOut = (pre[q.concept] || []).length && !weakPre.length ? (pre[q.concept] || [])[0] : null;
+            a.diag = a.prereqRuledOut ? { concept: a.prereqRuledOut, qid: null, correct: true, reason: 'prereq' } : null;
+          }
+          return a;
         });
         list.push({ id: 'demo' + si, ts: now - (3 - si) * 2 * day, mode: si === 0 ? 'placement' : 'adaptive', demo: true, answers: answers });
       });

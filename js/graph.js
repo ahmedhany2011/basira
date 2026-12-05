@@ -21,19 +21,28 @@
     host.innerHTML = '';
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'group', 'aria-label': 'خريطة المفاهيم الرياضية وعلاقاتها' }, host);
     var defs = el('defs', {}, svg);
-    [['ar', '#475a85'], ['ar-hot', '#f59e0b']].forEach(function (a) {
+    [['ar', '#475a85'], ['ar-hot', '#f59e0b'], ['ar-conf', '#e879f9']].forEach(function (a) {
       var mk = el('marker', { id: a[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
       el('path', { d: 'M0 0L10 5L0 10z', fill: a[1] }, mk);
     });
     var gE = el('g', {}, svg), gN = el('g', {}, svg), edges = [], nodes = {};
 
+    // an edge is "confirmed" when a diagnostic question tied this concept's trouble to that prerequisite
+    var confirmedEdge = {};
+    (an.gaps || []).forEach(function (gap) {
+      (gap.confirmed || []).forEach(function (p) { confirmedEdge[p + '>' + gap.concept] = 1; });
+    });
+
     ids.forEach(function (id) {
       C[id].prereqs.forEach(function (p) {
         var a = pos[p], b = pos[id];
         var x1 = a.x, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y - NH / 2 - 4, my = (y1 + y2) / 2;
-        var hot = m[p].status === 'review' && (m[id].status === 'review' || m[id].status === 'probe');
+        var conf = !!confirmedEdge[p + '>' + id];
+        var hot = !conf && m[p].status === 'review' && (m[id].status === 'review' || m[id].status === 'probe');
+        var cls = 'edge' + (conf ? ' confirmed' : hot ? ' hot' : '');
+        var mk = conf ? 'ar-conf' : hot ? 'ar-hot' : 'ar';
         var path = el('path', { d: 'M' + x1 + ' ' + y1 + ' C' + x1 + ' ' + my + ' ' + x2 + ' ' + my + ' ' + x2 + ' ' + y2,
-          'class': 'edge' + (hot ? ' hot' : ''), 'marker-end': 'url(#' + (hot ? 'ar-hot' : 'ar') + ')' }, gE);
+          'class': cls, 'marker-end': 'url(#' + mk + ')' }, gE);
         edges.push({ from: p, to: id, node: path });
       });
     });
