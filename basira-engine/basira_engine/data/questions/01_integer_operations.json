@@ -1,0 +1,111 @@
+[
+  {
+    "id": "Q-INT-001",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: −7 + 12 − 5",
+    "answer_type": "number",
+    "correct_answer": "0",
+    "difficulty": 1,
+    "hint_ar": "اجمع الأعداد الموجبة وحدها والأعداد السالبة وحدها ثم اجمع الناتجين.",
+    "expression": "-7 + 12 - 5",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نجمع −7 + 12 = 5 لأن الإشارتين مختلفتان فنطرح ونأخذ إشارة الأكبر.", "expression": "-7 + 12", "value": "5"},
+      {"index": 2, "text_ar": "نطرح: 5 − 5 = 0.", "expression": "5 - 5", "value": "0"}
+    ],
+    "traps": [
+      {"value": "10", "code": "sign_error", "note": "تعامل مع −5 كأنها +5"}
+    ]
+  },
+  {
+    "id": "Q-INT-002",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: (−3) × (−4) + (−2) × 5",
+    "answer_type": "number",
+    "correct_answer": "2",
+    "difficulty": 2,
+    "hint_ar": "اضرب كل حدين أولاً، ثم اجمع الناتجين مع مراعاة الإشارات.",
+    "expression": "(-3) * (-4) + (-2) * 5",
+    "solution_steps": [
+      {"index": 1, "text_ar": "حاصل ضرب عددين سالبين موجب: (−3) × (−4) = 12.", "expression": "(-3) * (-4)", "value": "12"},
+      {"index": 2, "text_ar": "حاصل ضرب عددين مختلفي الإشارة سالب: (−2) × 5 = −10.", "expression": "(-2) * 5", "value": "-10"},
+      {"index": 3, "text_ar": "نجمع: 12 + (−10) = 2.", "expression": "12 + (-10)", "value": "2", "traps": [{"value": "22", "code": "sign_error", "note": "جمع 10 بدل طرحها"}]}
+    ],
+    "traps": [
+      {"value": "-22", "code": "sign_error", "note": "حسب (−3) × (−4) = −12"},
+      {"value": "50", "code": "order_of_operations", "note": "جمع قبل الضرب"}
+    ]
+  },
+  {
+    "id": "Q-INT-003",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: −18 ÷ 3 − 4 × (−2)",
+    "answer_type": "number",
+    "correct_answer": "2",
+    "difficulty": 2,
+    "hint_ar": "القسمة والضرب قبل الطرح.",
+    "expression": "-18 / 3 - 4 * (-2)",
+    "solution_steps": [
+      {"index": 1, "text_ar": "−18 ÷ 3 = −6.", "expression": "-18 / 3", "value": "-6"},
+      {"index": 2, "text_ar": "4 × (−2) = −8.", "expression": "4 * (-2)", "value": "-8"},
+      {"index": 3, "text_ar": "نجمع: −6 − (−8) = −6 + 8 = 2.", "expression": "-6 - (-8)", "value": "2"}
+    ],
+    "traps": [
+      {"value": "20", "code": "order_of_operations", "note": "طرح قبل الضرب ثم ضرب الناتج في −2"},
+      {"value": "-14", "code": "sign_error", "note": "جمع −8 بدل طرحها"}
+    ]
+  },
+  {
+    "id": "Q-INT-004",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: |−9| − (−4)",
+    "answer_type": "number",
+    "correct_answer": "13",
+    "difficulty": 1,
+    "hint_ar": "القيمة المطلقة تجعل العدد موجباً، وطرح عدد سالب يساوي جمع نظيره.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "|−9| = 9 لأن القيمة المطلقة هي البعد عن الصفر.", "expression": "|-9|", "value": "9"},
+      {"index": 2, "text_ar": "9 − (−4) = 9 + 4 = 13.", "expression": "9 - (-4)", "value": "13"}
+    ],
+    "traps": [
+      {"value": "5", "code": "concept_misunderstanding", "note": "طرح القيمتين دون تحويل الطرح إلى جمع"}
+    ]
+  },
+  {
+    "id": "Q-INT-005",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: (−4)^2 ÷ (−8) + 3",
+    "answer_type": "number",
+    "correct_answer": "1",
+    "difficulty": 3,
+    "hint_ar": "احسب القوة أولاً، ثم القسمة، ثم الجمع.",
+    "expression": "(-4)^2 / (-8) + 3",
+    "solution_steps": [
+      {"index": 1, "text_ar": "(−4)^2 = 16 لأن سالب × سالب = موجب.", "expression": "(-4)^2", "value": "16"},
+      {"index": 2, "text_ar": "16 ÷ (−8) = −2.", "expression": "16 / (-8)", "value": "-2"},
+      {"index": 3, "text_ar": "−2 + 3 = 1.", "expression": "-2 + 3", "value": "1"}
+    ],
+    "traps": [
+      {"value": "5", "code": "sign_error", "note": "أهمل إشارة القسمة: 16 ÷ 8 = 2 ثم 2 + 3"},
+      {"value": "-5", "code": "sign_error", "note": "حسب (−4)^2 = −16"}
+    ]
+  },
+  {
+    "id": "Q-INT-006",
+    "concept_id": "C01",
+    "prompt_ar": "احسب: 5 − 3 × (−2) + (−4)",
+    "answer_type": "number",
+    "correct_answer": "7",
+    "difficulty": 3,
+    "hint_ar": "الضرب قبل الجمع والطرح، وانتبه لإشارة الناتج.",
+    "expression": "5 - 3 * (-2) + (-4)",
+    "solution_steps": [
+      {"index": 1, "text_ar": "3 × (−2) = −6.", "expression": "3 * (-2)", "value": "-6"},
+      {"index": 2, "text_ar": "5 − (−6) = 5 + 6 = 11.", "expression": "5 - (-6)", "value": "11"},
+      {"index": 3, "text_ar": "11 + (−4) = 7.", "expression": "11 + (-4)", "value": "7"}
+    ],
+    "traps": [
+      {"value": "-8", "code": "order_of_operations", "note": "طرح قبل الضرب: (5 − 3) × (−2) − 4"},
+      {"value": "-3", "code": "sign_error", "note": "حسب 5 − 6 − 4"}
+    ]
+  }
+]

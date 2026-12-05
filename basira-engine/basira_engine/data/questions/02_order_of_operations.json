@@ -1,0 +1,114 @@
+[
+  {
+    "id": "Q-OOO-001",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: 8 + 2 × 5",
+    "answer_type": "number",
+    "correct_answer": "18",
+    "difficulty": 1,
+    "hint_ar": "الضرب قبل الجمع.",
+    "expression": "8 + 2 * 5",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نبدأ بالضرب: 2 × 5 = 10.", "expression": "2 * 5", "value": "10"},
+      {"index": 2, "text_ar": "نجمع: 8 + 10 = 18.", "expression": "8 + 10", "value": "18"}
+    ],
+    "traps": [
+      {"value": "50", "code": "order_of_operations", "note": "حسب من اليسار إلى اليمين: 8 + 2 = 10 ثم 10 × 5"}
+    ]
+  },
+  {
+    "id": "Q-OOO-002",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: 20 − 12 ÷ 4 + 3",
+    "answer_type": "number",
+    "correct_answer": "20",
+    "difficulty": 1,
+    "hint_ar": "القسمة قبل الطرح والجمع.",
+    "expression": "20 - 12 / 4 + 3",
+    "solution_steps": [
+      {"index": 1, "text_ar": "12 ÷ 4 = 3.", "expression": "12 / 4", "value": "3"},
+      {"index": 2, "text_ar": "20 − 3 = 17.", "expression": "20 - 3", "value": "17"},
+      {"index": 3, "text_ar": "17 + 3 = 20.", "expression": "17 + 3", "value": "20"}
+    ],
+    "traps": [
+      {"value": "5", "code": "order_of_operations", "note": "حسب (20 − 12) ÷ 4 + 3"},
+      {"value": "14", "code": "rule_application", "note": "جمع 3 مع 12 قبل القسمة: 20 − 12 ÷ (4 + 3)"}
+    ]
+  },
+  {
+    "id": "Q-OOO-003",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: 3 + 4 × (5 − 2)^2",
+    "answer_type": "number",
+    "correct_answer": "39",
+    "difficulty": 3,
+    "hint_ar": "الأقواس أولاً، ثم الأس، ثم الضرب، ثم الجمع.",
+    "expression": "3 + 4 * (5 - 2)^2",
+    "solution_steps": [
+      {"index": 1, "text_ar": "القوس: 5 − 2 = 3.", "expression": "5 - 2", "value": "3"},
+      {"index": 2, "text_ar": "الأس: 3^2 = 9.", "expression": "3^2", "value": "9"},
+      {"index": 3, "text_ar": "الضرب: 4 × 9 = 36.", "expression": "4 * 9", "value": "36"},
+      {"index": 4, "text_ar": "الجمع: 3 + 36 = 39.", "expression": "3 + 36", "value": "39"}
+    ],
+    "traps": [
+      {"value": "63", "code": "order_of_operations", "note": "جمع 3 + 4 قبل الضرب: 7 × 9"},
+      {"value": "27", "code": "rule_application", "note": "تعامل مع الأس 2 كأنه ضرب في 2"}
+    ]
+  },
+  {
+    "id": "Q-OOO-004",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: 36 ÷ (2 + 4) × 3",
+    "answer_type": "number",
+    "correct_answer": "18",
+    "difficulty": 2,
+    "hint_ar": "القوس أولاً، ثم نفّذ القسمة والضرب بالترتيب من اليسار إلى اليمين.",
+    "expression": "36 / (2 + 4) * 3",
+    "solution_steps": [
+      {"index": 1, "text_ar": "القوس: 2 + 4 = 6.", "expression": "2 + 4", "value": "6"},
+      {"index": 2, "text_ar": "36 ÷ 6 = 6.", "expression": "36 / 6", "value": "6"},
+      {"index": 3, "text_ar": "6 × 3 = 18.", "expression": "6 * 3", "value": "18"}
+    ],
+    "traps": [
+      {"value": "2", "code": "rule_application", "note": "ضرب المقام في 3 قبل القسمة: 36 ÷ 18"}
+    ]
+  },
+  {
+    "id": "Q-OOO-005",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: 2^3 + 6 ÷ 2 − 1",
+    "answer_type": "number",
+    "correct_answer": "10",
+    "difficulty": 2,
+    "hint_ar": "الأس أولاً، ثم القسمة، ثم الجمع والطرح بالترتيب.",
+    "expression": "2^3 + 6 / 2 - 1",
+    "solution_steps": [
+      {"index": 1, "text_ar": "2^3 = 8.", "expression": "2^3", "value": "8"},
+      {"index": 2, "text_ar": "6 ÷ 2 = 3.", "expression": "6 / 2", "value": "3"},
+      {"index": 3, "text_ar": "8 + 3 = 11.", "expression": "8 + 3", "value": "11"},
+      {"index": 4, "text_ar": "11 − 1 = 10.", "expression": "11 - 1", "value": "10"}
+    ],
+    "traps": [
+      {"value": "6", "code": "order_of_operations", "note": "جمع قبل القسمة: (8 + 6) ÷ 2 − 1"}
+    ]
+  },
+  {
+    "id": "Q-OOO-006",
+    "concept_id": "C02",
+    "prompt_ar": "احسب: (7 − 2)^2 ÷ 5 + 1",
+    "answer_type": "number",
+    "correct_answer": "6",
+    "difficulty": 3,
+    "hint_ar": "القوس ثم الأس ثم القسمة ثم الجمع.",
+    "expression": "(7 - 2)^2 / 5 + 1",
+    "solution_steps": [
+      {"index": 1, "text_ar": "القوس: 7 − 2 = 5.", "expression": "7 - 2", "value": "5"},
+      {"index": 2, "text_ar": "الأس: 5^2 = 25.", "expression": "5^2", "value": "25"},
+      {"index": 3, "text_ar": "القسمة: 25 ÷ 5 = 5.", "expression": "25 / 5", "value": "5"},
+      {"index": 4, "text_ar": "الجمع: 5 + 1 = 6.", "expression": "5 + 1", "value": "6"}
+    ],
+    "traps": [
+      {"value": "5", "code": "rule_application", "note": "وقف عند القسمة ولم يجمع 1"}
+    ]
+  }
+]

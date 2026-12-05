@@ -1,0 +1,107 @@
+[
+  {
+    "id": "Q-LIN-001",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: 2x + 5 = 13",
+    "answer_type": "number",
+    "correct_answer": "4",
+    "difficulty": 1,
+    "hint_ar": "اطرح 5 من الطرفين ثم اقسم على 2.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نطرح 5 من الطرفين: 2x = 13 − 5.", "expression": "13 - 5", "value": "8"},
+      {"index": 2, "text_ar": "نقسم على 2: x = 8 ÷ 2 = 4.", "expression": "8 / 2", "value": "4"}
+    ],
+    "traps": [
+      {"value": "9", "code": "rule_application", "note": "جمع 5 بدل طرحها: x = 18 ÷ 2"},
+      {"value": "8", "code": "rule_application", "note": "توقف عند 2x = 8 ولم يقسم"}
+    ]
+  },
+  {
+    "id": "Q-LIN-002",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: 3x − 7 = 2x + 5",
+    "answer_type": "number",
+    "correct_answer": "12",
+    "difficulty": 2,
+    "hint_ar": "اجمع حدود x في طرف والثوابت في الطرف الآخر.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نطرح 2x من الطرفين: x − 7 = 5.", "value": "5"},
+      {"index": 2, "text_ar": "نجمع 7 للطرفين: x = 5 + 7 = 12.", "expression": "5 + 7", "value": "12"}
+    ],
+    "traps": [
+      {"value": "-12", "code": "sign_error", "note": "خطأ في نقل الحدود بين الطرفين"},
+      {"value": "-2", "code": "rule_application", "note": "طرح 7 من 5 بدل جمعها"}
+    ]
+  },
+  {
+    "id": "Q-LIN-003",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: 5(x − 2) = 3x + 4",
+    "answer_type": "number",
+    "correct_answer": "7",
+    "difficulty": 3,
+    "hint_ar": "فك القوس أولاً ثم اجمع حدود x.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نفك القوس: 5x − 10 = 3x + 4.", "value": "5x - 10", "answer_type": "expression"},
+      {"index": 2, "text_ar": "نطرح 3x: 2x − 10 = 4.", "value": "4"},
+      {"index": 3, "text_ar": "نجمع 10: 2x = 14.", "expression": "4 + 10", "value": "14"},
+      {"index": 4, "text_ar": "نقسم على 2: x = 7.", "expression": "14 / 2", "value": "7"}
+    ],
+    "traps": [
+      {"value": "-3", "code": "sign_error", "note": "وزّع −10 على أنها +10"},
+      {"value": "14", "code": "rule_application", "note": "توقف عند 2x = 14"}
+    ]
+  },
+  {
+    "id": "Q-LIN-004",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: x/2 + 3 = 7",
+    "answer_type": "number",
+    "correct_answer": "8",
+    "difficulty": 2,
+    "hint_ar": "اطرح 3 أولاً ثم اضرب الطرفين في 2.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نطرح 3: x/2 = 4.", "expression": "7 - 3", "value": "4"},
+      {"index": 2, "text_ar": "نضرب في 2: x = 8.", "expression": "4 * 2", "value": "8"}
+    ],
+    "traps": [
+      {"value": "2", "code": "rule_application", "note": "قسم 4 على 2 بدل ضربها"},
+      {"value": "4", "code": "rule_application", "note": "توقف عند x/2 = 4"}
+    ]
+  },
+  {
+    "id": "Q-LIN-005",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: 4x + 3 = 3x + 3",
+    "answer_type": "number",
+    "correct_answer": "0",
+    "difficulty": 3,
+    "hint_ar": "اطرح 3x ثم اطرح 3 من الطرفين.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نطرح 3x: x + 3 = 3.", "value": "3"},
+      {"index": 2, "text_ar": "نطرح 3: x = 0.", "expression": "3 - 3", "value": "0"}
+    ],
+    "traps": [
+      {"value": "6", "code": "rule_application", "note": "جمع الحدود بدل طرحها: x = 6"},
+      {"value": "3", "code": "rule_application", "note": "توقف عند x + 3 = 3"}
+    ]
+  },
+  {
+    "id": "Q-LIN-006",
+    "concept_id": "C08",
+    "prompt_ar": "حل المعادلة: 2(x + 1) = 3(x − 2)",
+    "answer_type": "number",
+    "correct_answer": "8",
+    "difficulty": 3,
+    "hint_ar": "فك القوسين ثم اجمع حدود x في طرف.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نفك القوسين: 2x + 2 = 3x − 6.", "value": "2x + 2", "answer_type": "expression"},
+      {"index": 2, "text_ar": "نطرح 2x: 2 = x − 6.", "value": "2"},
+      {"index": 3, "text_ar": "نجمع 6: x = 8.", "expression": "2 + 6", "value": "8"}
+    ],
+    "traps": [
+      {"value": "-8", "code": "sign_error", "note": "خطأ في إشارة الحد المنقول"},
+      {"value": "4", "code": "rule_application", "note": "طرح 6 − 2 بدل جمعها"}
+    ]
+  }
+]

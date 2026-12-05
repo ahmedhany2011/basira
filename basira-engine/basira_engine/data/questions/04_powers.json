@@ -1,0 +1,188 @@
+[
+  {
+    "id": "Q-POW-001",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: 2^5",
+    "answer_type": "number",
+    "correct_answer": "32",
+    "difficulty": 1,
+    "hint_ar": "الأس يخبرك بعدد مرات تكرار الأساس في الضرب.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "2^5 تعني ضرب 2 في نفسها خمس مرات: 2 × 2 × 2 × 2 × 2.",
+        "expression": "2^5",
+        "value": "32"
+      }
+    ],
+    "traps": [
+      {
+        "value": "10",
+        "code": "concept_misunderstanding",
+        "note": "ضرب الأساس في الأس: 2 × 5"
+      }
+    ]
+  },
+  {
+    "id": "Q-POW-002",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: (−3)^2",
+    "answer_type": "number",
+    "correct_answer": "9",
+    "difficulty": 1,
+    "hint_ar": "القوس يجعل الإشارة السالبة جزءاً من الأساس.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "الأساس هو −3 والأس 2: (−3) × (−3) = 9.",
+        "expression": "(-3)^2",
+        "value": "9"
+      }
+    ],
+    "traps": [
+      {
+        "value": "-9",
+        "code": "sign_error",
+        "note": "أبقى الإشارة سالبة بعد التربيع"
+      }
+    ]
+  },
+  {
+    "id": "Q-POW-003",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: −3^2",
+    "answer_type": "number",
+    "correct_answer": "-9",
+    "difficulty": 3,
+    "hint_ar": "لا يوجد قوس حول −3، فالأس يخص 3 وحدها ثم تأتي الإشارة.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "الأس يسبق الإشارة: 3^2 = 9.",
+        "expression": "3^2",
+        "value": "9"
+      },
+      {
+        "index": 2,
+        "text_ar": "نضع الإشارة السالبة: −9.",
+        "value": "-9"
+      }
+    ],
+    "traps": [
+      {
+        "value": "9",
+        "code": "rule_application",
+        "note": "عامل −3 كأنها داخل قوس"
+      }
+    ]
+  },
+  {
+    "id": "Q-POW-004",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: (2/3)^3",
+    "answer_type": "fraction",
+    "correct_answer": "8/27",
+    "difficulty": 2,
+    "hint_ar": "الأس يرفع البسط والمقام معاً.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نرفع البسط: 2^3 = 8.",
+        "expression": "2^3",
+        "value": "8"
+      },
+      {
+        "index": 2,
+        "text_ar": "نرفع المقام: 3^3 = 27.",
+        "expression": "3^3",
+        "value": "27"
+      },
+      {
+        "index": 3,
+        "text_ar": "الناتج 8/27.",
+        "value": "8/27"
+      }
+    ],
+    "traps": [
+      {
+        "value": "6/9",
+        "code": "concept_misunderstanding",
+        "note": "ضرب البسط والمقام في الأس"
+      },
+      {
+        "value": "6/27",
+        "code": "rule_application",
+        "note": "ضرب البسط في الأس ورفع المقام"
+      }
+    ]
+  },
+  {
+    "id": "Q-POW-005",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: 5^0 + 4^1",
+    "answer_type": "number",
+    "correct_answer": "5",
+    "difficulty": 2,
+    "hint_ar": "أي عدد غير الصفر أسه صفر يساوي 1.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "5^0 = 1 لأي أساس غير صفري.",
+        "expression": "5^0",
+        "value": "1"
+      },
+      {
+        "index": 2,
+        "text_ar": "4^1 = 4.",
+        "expression": "4^1",
+        "value": "4"
+      },
+      {
+        "index": 3,
+        "text_ar": "1 + 4 = 5.",
+        "expression": "1 + 4",
+        "value": "5"
+      }
+    ],
+    "traps": [
+      {
+        "value": "0",
+        "code": "concept_misunderstanding",
+        "note": "اعتقد أن 5^0 = 0"
+      }
+    ]
+  },
+  {
+    "id": "Q-POW-006",
+    "concept_id": "C04",
+    "prompt_ar": "احسب: 2^3 × 2^2",
+    "answer_type": "number",
+    "correct_answer": "32",
+    "difficulty": 2,
+    "hint_ar": "عند ضرب قوتين بالأساس نفسه نجمع الأسس.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "2^3 = 8 و2^2 = 4."
+      },
+      {
+        "index": 2,
+        "text_ar": "8 × 4 = 32، أو 2^(3+2) = 2^5 = 32.",
+        "expression": "2^3 * 2^2",
+        "value": "32"
+      }
+    ],
+    "traps": [
+      {
+        "value": "64",
+        "code": "rule_application",
+        "note": "ضرب الأسس: 2^6"
+      },
+      {
+        "value": "12",
+        "code": "concept_misunderstanding",
+        "note": "جمع قيمتي القوتين: 8 + 4"
+      }
+    ]
+  }
+]

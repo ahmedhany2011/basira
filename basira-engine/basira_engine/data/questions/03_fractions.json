@@ -1,0 +1,188 @@
+[
+  {
+    "id": "Q-FRC-001",
+    "concept_id": "C03",
+    "prompt_ar": "اجمع: 1/2 + 1/3",
+    "answer_type": "fraction",
+    "correct_answer": "5/6",
+    "difficulty": 1,
+    "hint_ar": "وحّد المقامات: أقل مضاعف مشترك للمقامين 2 و3 هو 6.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "المقام المشترك الأصغر هو 6: 1/2 = 3/6 و1/3 = 2/6.",
+        "expression": "1/2 + 1/3"
+      },
+      {
+        "index": 2,
+        "text_ar": "نجمع البسطين: 3 + 2 = 5 فوق المقام 6.",
+        "value": "5/6"
+      }
+    ],
+    "traps": [
+      {
+        "value": "2/5",
+        "code": "concept_misunderstanding",
+        "note": "جمع البسطين والمقامين معاً"
+      },
+      {
+        "value": "2/6",
+        "code": "rule_application",
+        "note": "جمع البسطين دون توحيد المقامين"
+      }
+    ]
+  },
+  {
+    "id": "Q-FRC-002",
+    "concept_id": "C03",
+    "prompt_ar": "اطرح: 3/4 − 1/6",
+    "answer_type": "fraction",
+    "correct_answer": "7/12",
+    "difficulty": 2,
+    "hint_ar": "أقل مضاعف مشترك للمقامين 4 و6 هو 12.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نوحّد المقامين على 12: 3/4 = 9/12 و1/6 = 2/12.",
+        "expression": "3/4 - 1/6"
+      },
+      {
+        "index": 2,
+        "text_ar": "نطرح البسطين: 9 − 2 = 7 فوق المقام 12.",
+        "value": "7/12"
+      }
+    ],
+    "traps": [
+      {
+        "value": "-1",
+        "code": "concept_misunderstanding",
+        "note": "طرح البسطين والمقامين معاً: (3−1)/(4−6)"
+      },
+      {
+        "value": "1/2",
+        "code": "rule_application",
+        "note": "طرح البسطين مع إبقاء أحد المقامين"
+      }
+    ]
+  },
+  {
+    "id": "Q-FRC-003",
+    "concept_id": "C03",
+    "prompt_ar": "اضرب: 2/3 × 9/4",
+    "answer_type": "fraction",
+    "correct_answer": "3/2",
+    "difficulty": 1,
+    "hint_ar": "اضرب البسط في البسط والمقام في المقام ثم بسّط.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "اضرب البسطين: 2 × 9 = 18، والمقامين: 3 × 4 = 12.",
+        "expression": "2/3 * 9/4",
+        "value": "18/12"
+      },
+      {
+        "index": 2,
+        "text_ar": "نبسّط بقسمة البسط والمقام على 6: 18/12 = 3/2.",
+        "value": "3/2"
+      }
+    ],
+    "traps": [
+      {
+        "value": "8/27",
+        "code": "rule_application",
+        "note": "قسم بدل الضرب: 2/3 ÷ 9/4"
+      }
+    ]
+  },
+  {
+    "id": "Q-FRC-004",
+    "concept_id": "C03",
+    "prompt_ar": "اقسم: 3/5 ÷ 6/7",
+    "answer_type": "fraction",
+    "correct_answer": "7/10",
+    "difficulty": 2,
+    "hint_ar": "القسمة على كسر تساوي الضرب في مقلوبه.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نحوّل القسمة إلى ضرب في المقلوب: 3/5 × 7/6.",
+        "expression": "3/5 / 6/7"
+      },
+      {
+        "index": 2,
+        "text_ar": "نضرب: 21/30.",
+        "value": "21/30"
+      },
+      {
+        "index": 3,
+        "text_ar": "نبسّط بقسمة البسط والمقام على 3: 7/10.",
+        "value": "7/10"
+      }
+    ],
+    "traps": [
+      {
+        "value": "18/35",
+        "code": "rule_application",
+        "note": "ضرب الكسرين مباشرة دون مقلوب"
+      }
+    ]
+  },
+  {
+    "id": "Q-FRC-005",
+    "concept_id": "C03",
+    "prompt_ar": "احسب: 1/2 + 1/4 × 2",
+    "answer_type": "fraction",
+    "correct_answer": "1",
+    "difficulty": 3,
+    "hint_ar": "الضرب قبل الجمع، ولا تنسَ تبسيط الناتج.",
+    "expression": "1/2 + 1/4 * 2",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "الضرب أولاً: 1/4 × 2 = 1/2.",
+        "expression": "1/4 * 2",
+        "value": "1/2"
+      },
+      {
+        "index": 2,
+        "text_ar": "نجمع: 1/2 + 1/2 = 1.",
+        "expression": "1/2 + 1/2",
+        "value": "1"
+      }
+    ],
+    "traps": [
+      {
+        "value": "3/4",
+        "code": "order_of_operations",
+        "note": "جمع قبل الضرب: (1/2 + 1/4) × 2"
+      }
+    ]
+  },
+  {
+    "id": "Q-FRC-006",
+    "concept_id": "C03",
+    "prompt_ar": "بسّط الكسر: 12/18",
+    "answer_type": "fraction",
+    "correct_answer": "2/3",
+    "difficulty": 1,
+    "hint_ar": "اقسم البسط والمقام على القاسم المشترك الأكبر وهو 6.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "القاسم المشترك الأكبر للعددين 12 و18 هو 6."
+      },
+      {
+        "index": 2,
+        "text_ar": "12 ÷ 6 = 2 و18 ÷ 6 = 3، فيكون الكسر 2/3.",
+        "value": "2/3"
+      }
+    ],
+    "traps": [
+      {
+        "value": "1/2",
+        "code": "concept_misunderstanding",
+        "note": "قسمة غير مكتملة أو قسمة على عدد غير قاسم"
+      }
+    ]
+  }
+]

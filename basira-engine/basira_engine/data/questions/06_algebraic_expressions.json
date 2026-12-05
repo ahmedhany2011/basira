@@ -1,0 +1,196 @@
+[
+  {
+    "id": "Q-ALG-001",
+    "concept_id": "C06",
+    "prompt_ar": "بسّط: 3x + 5x − 2x",
+    "answer_type": "expression",
+    "correct_answer": "6x",
+    "difficulty": 1,
+    "hint_ar": "الحدود المتشابهة لها المتغير نفسه، فنجمع معاملاتها.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نجمع 3x + 5x = 8x.",
+        "expression": "3x + 5x",
+        "value": "8x",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "نطرح: 8x − 2x = 6x.",
+        "expression": "8x - 2x",
+        "value": "6x",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "6",
+        "code": "concept_misunderstanding",
+        "note": "جمع المعاملات وأهمل المتغير"
+      }
+    ]
+  },
+  {
+    "id": "Q-ALG-002",
+    "concept_id": "C06",
+    "prompt_ar": "بسّط: 4(2x − 3) + 5",
+    "answer_type": "expression",
+    "correct_answer": "8x - 7",
+    "difficulty": 2,
+    "hint_ar": "وزّع 4 على الحدين داخل القوس ثم اجمع الثوابت.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نوزّع: 4 × 2x = 8x و4 × (−3) = −12.",
+        "expression": "4(2x - 3)",
+        "value": "8x - 12",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "نجمع الثوابت: −12 + 5 = −7.",
+        "expression": "-12 + 5",
+        "value": "8x - 7",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "8x + 2",
+        "code": "rule_application",
+        "note": "وزّع 4 على 2x فقط: 8x − 3 + 5"
+      },
+      {
+        "value": "8x - 12",
+        "code": "rule_application",
+        "note": "توقف بعد التوزيع"
+      }
+    ]
+  },
+  {
+    "id": "Q-ALG-003",
+    "concept_id": "C06",
+    "prompt_ar": "بسّط: 2(x + 3) + 3(x − 1)",
+    "answer_type": "expression",
+    "correct_answer": "5x + 3",
+    "difficulty": 2,
+    "hint_ar": "وزّع كل معامل على القوس الذي يسبقه، وانتبه لإشارة −3.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "2(x + 3) = 2x + 6.",
+        "expression": "2(x + 3)",
+        "value": "2x + 6",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "3(x − 1) = 3x − 3.",
+        "expression": "3(x - 1)",
+        "value": "3x - 3",
+        "answer_type": "expression"
+      },
+      {
+        "index": 3,
+        "text_ar": "نجمع المتشابه: (2x + 3x) + (6 − 3) = 5x + 3.",
+        "value": "5x + 3",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "5x + 9",
+        "code": "sign_error",
+        "note": "وزّع −3 على أنها +3"
+      }
+    ]
+  },
+  {
+    "id": "Q-ALG-004",
+    "concept_id": "C06",
+    "prompt_ar": "احسب قيمة المقدار 3x − 4 عندما x = 5",
+    "answer_type": "number",
+    "correct_answer": "11",
+    "difficulty": 1,
+    "hint_ar": "عوّض بقيمة x ثم نفّذ الضرب قبل الطرح.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نعوّض: 3 × 5 − 4.",
+        "expression": "3 * 5 - 4"
+      },
+      {
+        "index": 2,
+        "text_ar": "الضرب أولاً: 15 − 4 = 11.",
+        "expression": "15 - 4",
+        "value": "11"
+      }
+    ],
+    "traps": [
+      {
+        "value": "19",
+        "code": "sign_error",
+        "note": "جمع 4 بدل طرحها: 15 + 4"
+      },
+      {
+        "value": "15",
+        "code": "concept_misunderstanding",
+        "note": "أهمل الحد الثابت −4"
+      }
+    ]
+  },
+  {
+    "id": "Q-ALG-005",
+    "concept_id": "C06",
+    "prompt_ar": "بسّط: 7a − (2a − 5)",
+    "answer_type": "expression",
+    "correct_answer": "5a + 5",
+    "difficulty": 3,
+    "hint_ar": "الإشارة السالبة قبل القوس تعكس إشارتي الحدين داخله.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نفك القوس بعكس الإشارات: 7a − 2a + 5.",
+        "value": "5a + 5",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "5a - 5",
+        "code": "sign_error",
+        "note": "لم يعكس إشارة 5"
+      },
+      {
+        "value": "9a - 5",
+        "code": "concept_misunderstanding",
+        "note": "جمع 2a بدل طرحها"
+      }
+    ]
+  },
+  {
+    "id": "Q-ALG-006",
+    "concept_id": "C06",
+    "prompt_ar": "بسّط: 5x^2 − 2x^2 + 3",
+    "answer_type": "expression",
+    "correct_answer": "3x^2 + 3",
+    "difficulty": 2,
+    "hint_ar": "x^2 وx حدان مختلفان، فلا تجمعهما معاً.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نجمع الحدين المتشابهين: 5x^2 − 2x^2 = 3x^2.",
+        "value": "3x^2 + 3",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "6",
+        "code": "concept_misunderstanding",
+        "note": "جمع كل الأعداد وأهمل المتغيرات"
+      }
+    ]
+  }
+]

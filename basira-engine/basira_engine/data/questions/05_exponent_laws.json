@@ -1,0 +1,103 @@
+[
+  {
+    "id": "Q-EXP-001",
+    "concept_id": "C05",
+    "prompt_ar": "بسّط: a^3 × a^4",
+    "answer_type": "power",
+    "correct_answer": "a^7",
+    "difficulty": 1,
+    "hint_ar": "الأساس نفسه، فنحتفظ بالأساس ونجمع الأسس.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "في الضرب نجمع الأسس: 3 + 4 = 7.", "value": "a^7", "answer_type": "power"}
+    ],
+    "traps": [
+      {"value": "a^12", "code": "rule_application", "note": "ضرب الأسس بدل جمعها"},
+      {"value": "a^1", "code": "rule_application", "note": "طرح الأسس بدل جمعها"}
+    ]
+  },
+  {
+    "id": "Q-EXP-002",
+    "concept_id": "C05",
+    "prompt_ar": "بسّط: x^8 ÷ x^3",
+    "answer_type": "power",
+    "correct_answer": "x^5",
+    "difficulty": 1,
+    "hint_ar": "في القسمة نطرح أسس المقام من أسس البسط.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "في القسمة نطرح الأسس: 8 − 3 = 5.", "value": "x^5", "answer_type": "power"}
+    ],
+    "traps": [
+      {"value": "x^11", "code": "rule_application", "note": "جمع الأسس بدل طرحها"},
+      {"value": "x^24", "code": "rule_application", "note": "ضرب الأسس"}
+    ]
+  },
+  {
+    "id": "Q-EXP-003",
+    "concept_id": "C05",
+    "prompt_ar": "بسّط: (y^2)^4",
+    "answer_type": "power",
+    "correct_answer": "y^8",
+    "difficulty": 2,
+    "hint_ar": "قوة القوة: نضرب الأسس.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "قوة القوة تُضرب: 2 × 4 = 8.", "value": "y^8", "answer_type": "power"}
+    ],
+    "traps": [
+      {"value": "y^6", "code": "rule_application", "note": "جمع الأسس بدل ضربها"},
+      {"value": "y^16", "code": "rule_application", "note": "رفع الأس للأس مرتين"}
+    ]
+  },
+  {
+    "id": "Q-EXP-004",
+    "concept_id": "C05",
+    "prompt_ar": "بسّط: (2a^3)^2",
+    "answer_type": "expression",
+    "correct_answer": "4a^6",
+    "difficulty": 3,
+    "hint_ar": "الأس يشمل المعامل أيضاً: (2)^2 و(a^3)^2.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "نربّع المعامل: 2^2 = 4.", "value": "4"},
+      {"index": 2, "text_ar": "نضرب أس المتغير: 3 × 2 = 6.", "value": "4a^6", "answer_type": "expression"}
+    ],
+    "traps": [
+      {"value": "2a^6", "code": "concept_misunderstanding", "note": "لم يربّع المعامل 2"},
+      {"value": "4a^5", "code": "rule_application", "note": "جمع الأسس بدل ضربها"}
+    ]
+  },
+  {
+    "id": "Q-EXP-005",
+    "concept_id": "C05",
+    "prompt_ar": "احسب: 3^4 ÷ 3^2 × 3",
+    "answer_type": "number",
+    "correct_answer": "27",
+    "difficulty": 3,
+    "hint_ar": "حوّل كل الحدود إلى قوى للأساس 3 ثم اجمع الأسس.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "3^4 = 81.", "expression": "3^4", "value": "81"},
+      {"index": 2, "text_ar": "3^2 = 9.", "expression": "3^2", "value": "9"},
+      {"index": 3, "text_ar": "81 ÷ 9 = 9 = 3^2.", "expression": "81 / 9", "value": "9"},
+      {"index": 4, "text_ar": "3^2 × 3^1 = 3^3 = 27.", "expression": "9 * 3", "value": "27"}
+    ],
+    "traps": [
+      {"value": "9", "code": "rule_application", "note": "توقف عند القسمة ولم يضرب في 3"},
+      {"value": "243", "code": "rule_application", "note": "جمع الأسس كلها: 3^5"}
+    ]
+  },
+  {
+    "id": "Q-EXP-006",
+    "concept_id": "C05",
+    "prompt_ar": "بسّط: (a^5 × a^2) ÷ a^4",
+    "answer_type": "power",
+    "correct_answer": "a^3",
+    "difficulty": 3,
+    "hint_ar": "ابدأ بالضرب داخل القوس ثم اطرح أس المقام.",
+    "solution_steps": [
+      {"index": 1, "text_ar": "داخل القوس نجمع: a^5 × a^2 = a^7.", "value": "a^7", "answer_type": "power"},
+      {"index": 2, "text_ar": "نقسم فنطرح: a^7 ÷ a^4 = a^3.", "value": "a^3", "answer_type": "power"}
+    ],
+    "traps": [
+      {"value": "a^7", "code": "rule_application", "note": "توقف بعد ضرب القوى"},
+      {"value": "a^11", "code": "rule_application", "note": "جمع كل الأسس دون طرح أس المقام"}
+    ]
+  }
+]

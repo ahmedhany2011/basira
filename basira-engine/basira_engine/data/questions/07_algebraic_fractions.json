@@ -1,0 +1,219 @@
+[
+  {
+    "id": "Q-AFR-001",
+    "concept_id": "C07",
+    "prompt_ar": "بسّط: (x^2 − 9) ÷ (x − 3)",
+    "answer_type": "expression",
+    "correct_answer": "x + 3",
+    "difficulty": 2,
+    "hint_ar": "x^2 − 9 فرق مربعين: (x − 3)(x + 3).",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "نحلل البسط: x^2 − 9 = (x − 3)(x + 3).",
+        "expression": "x^2 - 9",
+        "value": "x^2 - 9",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "نختصر العامل المشترك (x − 3).",
+        "value": "x + 3",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "x - 3",
+        "code": "concept_misunderstanding",
+        "note": "اختصر x^2 مع x دون تحليل"
+      },
+      {
+        "value": "x^2 - 3",
+        "code": "rule_application",
+        "note": "قسمة الحدين على حدة"
+      }
+    ]
+  },
+  {
+    "id": "Q-AFR-002",
+    "concept_id": "C07",
+    "prompt_ar": "بسّط: (6x^2) ÷ (2x)",
+    "answer_type": "expression",
+    "correct_answer": "3x",
+    "difficulty": 1,
+    "hint_ar": "اقسم المعاملات ثم اطرح أسس المتغير.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "المعاملات: 6 ÷ 2 = 3.",
+        "value": "3"
+      },
+      {
+        "index": 2,
+        "text_ar": "المتغير: x^2 ÷ x = x، فيكون الناتج 3x.",
+        "value": "3x",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "3x^2",
+        "code": "rule_application",
+        "note": "قسم المعاملات فقط ولم يطرح الأسس"
+      },
+      {
+        "value": "3x^3",
+        "code": "rule_application",
+        "note": "جمع الأسس بدل طرحها"
+      }
+    ]
+  },
+  {
+    "id": "Q-AFR-003",
+    "concept_id": "C07",
+    "prompt_ar": "بسّط: (x^2 + 5x) ÷ x",
+    "answer_type": "expression",
+    "correct_answer": "x + 5",
+    "difficulty": 2,
+    "hint_ar": "أخرج x عاملاً مشتركاً من البسط.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "البسط = x(x + 5).",
+        "expression": "x^2 + 5x",
+        "value": "x^2 + 5x",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "نختصر x مع المقام: x + 5.",
+        "value": "x + 5",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "6x",
+        "code": "concept_misunderstanding",
+        "note": "اختصر x مع x^2 فقط وترك 5x كما هي"
+      }
+    ]
+  },
+  {
+    "id": "Q-AFR-004",
+    "concept_id": "C07",
+    "prompt_ar": "اجمع: 1/x + 1/(2x) ثم اختر الناتج الصحيح",
+    "answer_type": "choice",
+    "correct_answer": "b",
+    "difficulty": 3,
+    "hint_ar": "وحّد المقامين على 2x.",
+    "options": [
+      {
+        "key": "a",
+        "text": "2/x"
+      },
+      {
+        "key": "b",
+        "text": "3/(2x)"
+      },
+      {
+        "key": "c",
+        "text": "2/(3x)"
+      },
+      {
+        "key": "d",
+        "text": "1/(3x)"
+      }
+    ],
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "1/x = 2/(2x)."
+      },
+      {
+        "index": 2,
+        "text_ar": "2/(2x) + 1/(2x) = 3/(2x).",
+        "value": "b",
+        "answer_type": "choice"
+      }
+    ],
+    "traps": [
+      {
+        "value": "a",
+        "code": "concept_misunderstanding",
+        "note": "جمع البسطين دون توحيد المقامين"
+      },
+      {
+        "value": "c",
+        "code": "rule_application",
+        "note": "قلب الكسر بعد الجمع"
+      }
+    ]
+  },
+  {
+    "id": "Q-AFR-005",
+    "concept_id": "C07",
+    "prompt_ar": "بسّط: (2x + 4) ÷ 2",
+    "answer_type": "expression",
+    "correct_answer": "x + 2",
+    "difficulty": 1,
+    "hint_ar": "اقسم كل حد في البسط على 2.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "2x ÷ 2 = x و4 ÷ 2 = 2.",
+        "value": "x + 2",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "x + 4",
+        "code": "concept_misunderstanding",
+        "note": "قسم الحد الأول فقط"
+      },
+      {
+        "value": "2x + 2",
+        "code": "rule_application",
+        "note": "قسم الحد الثاني فقط"
+      }
+    ]
+  },
+  {
+    "id": "Q-AFR-006",
+    "concept_id": "C07",
+    "prompt_ar": "بسّط: (x^2 + 7x + 12) ÷ (x + 4)",
+    "answer_type": "expression",
+    "correct_answer": "x + 3",
+    "difficulty": 3,
+    "hint_ar": "حلّل البسط: ابحث عن عددين حاصل ضربهما 12 ومجموعهما 7.",
+    "solution_steps": [
+      {
+        "index": 1,
+        "text_ar": "العددان 3 و4، فالبسط = (x + 3)(x + 4).",
+        "expression": "x^2 + 7x + 12",
+        "value": "x^2 + 7x + 12",
+        "answer_type": "expression"
+      },
+      {
+        "index": 2,
+        "text_ar": "نختصر (x + 4): الناتج x + 3.",
+        "value": "x + 3",
+        "answer_type": "expression"
+      }
+    ],
+    "traps": [
+      {
+        "value": "x + 4",
+        "code": "concept_misunderstanding",
+        "note": "اختار العامل الخطأ"
+      },
+      {
+        "value": "x + 7",
+        "code": "rule_application",
+        "note": "قسم الحد الأوسط على x"
+      }
+    ]
+  }
+]
