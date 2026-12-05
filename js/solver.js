@@ -55,6 +55,26 @@
     }
     return out.replace(/\s+/g, ' ').trim();
   }
+  /* ---------- Arabic phrasing ----------
+     A student types "حل المعادلة 3س + 5 = 20" or "بسط المقدار 2س + 3س - 4".
+     Keep the maths, drop the instruction words, and read a lone س as x. */
+  var FILLER = ['حل','احل','أحل','حلّ','حلي','المعادلة','معادلة','المعادله','معادله','بسط','بسّط','ابسط','أبسط',
+    'المقدار','مقدار','احسب','احسبلي','احسبها','أوجد','اوجد','اوجدلي','ناتج','كام','كم','قيمة','قيمه',
+    'ما','هو','هي','هذا','هذه','التالي','التالية','الاتية','الآتية','لي','لو','سمحت','من','فضلك','ايه','إيه'];
+  function mathify(s) {
+    var t = normalize(s);
+    t = t.replace(/يساوي|يساوى|تساوي|تساوى/g, '=');
+    t = t.replace(/(^|[^\u0600-\u06FF])س(?=$|[^a-zA-Z\u0600-\u06FF])/g, '$1x');
+    t = t.split(/\s+/).map(function (w) {
+      if (!w) return '';
+      var bare = w.replace(/[؟?،.,:;!]+$/, '');
+      if (FILLER.indexOf(bare) >= 0) return '';
+      if (bare.length > 1 && (bare[0] === 'و' || bare[0] === 'ف') && FILLER.indexOf(bare.slice(1)) >= 0) return '';
+      return bare;
+    }).filter(Boolean).join(' ');
+    return t.trim();
+  }
+
   function tokenize(s) {
     var t = [], i = 0;
     while (i < s.length) {
@@ -288,7 +308,7 @@
   }
 
   function looksMathy(text) {
-    var t = normalize(text);
+    var t = mathify(text);
     if (!/[0-9]/.test(t)) return false;
     if (!/[+\-*/^=()]/.test(t)) return false;
     if (/[\u0600-\u06FF]/.test(t)) return false;          // an Arabic sentence, not an expression
@@ -296,7 +316,7 @@
   }
 
   function solve(text) {
-    var t = normalize(text);
+    var t = mathify(text);
     if (!t) return { ok: false, error: 'لم أكتب شيئًا' };
     try {
       if (t.indexOf('=') >= 0) {
@@ -329,7 +349,7 @@
         .replace(/\^\{([^}]+)\}/g, '^($1)');
     }
     function val(s) {
-      var t = normalize(plain(s));
+      var t = mathify(plain(s));
       if (!/^[0-9xX+\-*/^().\s]+$/.test(t)) return null;
       try { return evalNum(parse(tokenize(t)), null); } catch (e) { return null; }
     }
@@ -338,5 +358,5 @@
     return rat.eq(a, b);
   }
 
-  window.Solver = { solve: solve, looksMathy: looksMathy, checkAnswer: checkAnswer, normalize: normalize, fmt: fmt };
+  window.Solver = { solve: solve, looksMathy: looksMathy, checkAnswer: checkAnswer, normalize: normalize, mathify: mathify, fmt: fmt };
 })();
