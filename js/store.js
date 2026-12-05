@@ -1,7 +1,39 @@
 /* Store: accounts, session and attempts, all in localStorage (no server). */
 (function () {
   var K_USERS = 'basira.users', K_SESSION = 'basira.session', K_ATT = 'basira.attempts.';
+  var K_REMEMBER = 'basira.remember';
   var LEGACY = { step: 'sign' };   // answers saved by the first version of the site
+
+  /* The session lives in localStorage and in a long-lived cookie, so it survives reloads,
+     return visits and the cases where one of the two stores is unavailable or cleared.
+     Logout clears both, plus the remembered address. */
+  var COOKIE = 'basira_session';
+  function cookieSet(name, value, days) {
+    try {
+      if (typeof document === 'undefined') return;
+      var d = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + d + '; path=/; SameSite=Lax';
+    } catch (e) {}
+  }
+  function cookieGet(name) {
+    try {
+      if (typeof document === 'undefined') return null;
+      var parts = (document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].trim().split('=');
+        if (kv[0] === name) return decodeURIComponent(kv.slice(1).join('='));
+      }
+    } catch (e) {}
+    return null;
+  }
+  function cookieDel(name) { cookieSet(name, '', -1); }
+  function sessionEmail() {
+    var v = read(K_SESSION, null);
+    if (v) return v;
+    var c = cookieGet(COOKIE);
+    if (c) { write(K_SESSION, c); return c; }   // cookie outlived localStorage: restore it
+    return null;
+  }
 
   function read(key, fallback) {
     try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -49,6 +81,8 @@
       users[email] = { name: o.name.trim(), email: email, grade: o.grade || '1', focus: o.focus || 'lineq', pass: hash(o.password), created: Date.now() };
       if (!write(K_USERS, users)) return { ok: false, msg: 'تعذّر الحفظ في المتصفح (التخزين المحلي غير متاح).' };
       write(K_SESSION, email);
+      write(K_REMEMBER, email);
+      cookieSet(COOKIE, email, 365);
       return { ok: true };
     },
     login: function (email, password) {
@@ -56,11 +90,22 @@
       var u = users[norm(email)];
       if (!u || u.pass !== hash(password || '')) return { ok: false, msg: 'البريد أو كلمة المرور غير صحيحة.' };
       write(K_SESSION, u.email);
+      write(K_REMEMBER, u.email);
+      cookieSet(COOKIE, u.email, 365);
       return { ok: true };
     },
-    logout: function () { try { localStorage.removeItem(K_SESSION); } catch (e) {} },
+    logout: function () {
+      try { localStorage.removeItem(K_SESSION); localStorage.removeItem(K_REMEMBER); } catch (e) {}
+      cookieDel(COOKIE);
+    },
+    /* The address to prefill on the sign-in form after a logout, if the account still exists. */
+    remembered: function () {
+      var email = read(K_REMEMBER, null) || cookieGet(COOKIE);
+      if (!email) return null;
+      return read(K_USERS, {})[email] ? email : null;
+    },
     current: function () {
-      var email = read(K_SESSION, null);
+      var email = sessionEmail();
       if (!email) return null;
       return read(K_USERS, {})[email] || null;
     },

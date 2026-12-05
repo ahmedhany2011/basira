@@ -8,6 +8,7 @@
     ['map.html', 'خريطة الفهم', 'map'],
     ['path.html', 'مسار التعلم', 'path'],
     ['progress.html', 'التقدم', 'progress'],
+    ['assistant.html', 'المساعد', 'assistant'],
     ['report.html', 'التقرير', 'report']
   ];
   var STATUS = {
@@ -69,7 +70,7 @@
   }
   function footer() {
     var el = document.getElementById('site-footer');
-    if (el) el.innerHTML = '<div class="wrap"><p>بَصيرة · من الخطأ إلى الفهم · نسخة تجريبية للرياضيات (الصف الأول الثانوي). كل البيانات تُحفظ في متصفحك فقط.</p></div>';
+    if (el) el.innerHTML = '<div class="wrap"><p>بَصيرة · من الخطأ إلى الفهم · نسخة تجريبية للرياضيات لكل المراحل. كل البيانات تُحفظ في متصفحك فقط.</p></div>';
   }
   function guard() {
     if (!window.Store.current()) { location.replace('auth.html?next=' + encodeURIComponent(location.pathname.split('/').pop())); return false; }
