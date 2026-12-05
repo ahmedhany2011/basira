@@ -2,7 +2,7 @@
 
 A smart learning platform for Egyptian secondary-school students. It does not stop at "right or wrong". It asks **why the student got it wrong** and which earlier concept is missing, then builds a personal learning path.
 
-The maths covered: **school algebra basics** (order of operations, fractions, algebraic fractions, linear equations, powers), written for any grade. 8 connected concepts, 38 questions.
+The maths covered: arithmetic, decimals, fractions, percentages and ratios, powers and roots, algebra and simplifying, linear equations, geometry (perimeter, area, angles), basic statistics and word problems, written for any grade. 17 connected concepts, 103 questions across three age bands (primary, preparatory, secondary) and four difficulty levels.
 
 ## Run it
 
