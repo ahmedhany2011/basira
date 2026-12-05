@@ -314,12 +314,21 @@
     attempts.forEach(function (at) { at.answers.forEach(function (a) { last[a.qid] = a.correct; }); });
 
     if (mode === 'placement') {
-      // two questions per concept: one easier, one harder, so the first test already shows the shape of the gaps
+      // one question per concept, at the middle difficulty, so the first test maps every concept without getting long
       Object.keys(C).forEach(function (id) {
         var qs = all.filter(function (q) { return q.concept === id; }).sort(function (a, b) { return a.level - b.level; });
-        chosen.push(qs[0], qs[qs.length - 1]);
+        if (qs.length) chosen.push(qs[Math.floor((qs.length - 1) / 2)]);
       });
       return shuffle(chosen);
+    }
+    if (mode === 'level') {
+      // a practice set at the band and difficulty the student picked; widen by one level if that slice is thin
+      var band = opt.band, lvl = opt.level, want = opt.count || 8;
+      var byBand = all.filter(function (q) { return !band || q.band === band; });
+      var near = byBand.filter(function (q) { return !lvl || q.level === lvl; });
+      if (near.length < want) near = byBand.filter(function (q) { return !lvl || Math.abs(q.level - lvl) <= 1; });
+      if (near.length < want) near = byBand.length ? byBand : all;
+      return shuffle(near).slice(0, want);
     }
     var n = opt.count || (mode === 'concept' ? 6 : 10);
     var pool = all;
@@ -481,8 +490,11 @@
     return vals.length ? Math.round(100 * vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : null;
   }
 
+  var BANDS = [{ id: 'primary', name: 'الابتدائي' }, { id: 'prep', name: 'الإعدادي' }, { id: 'secondary', name: 'الثانوي' }];
+  var LEVELS = [{ n: 1, name: 'سهل' }, { n: 2, name: 'متوسط' }, { n: 3, name: 'متقدم' }, { n: 4, name: 'تحدٍّ' }];
+
   window.Engine = {
-    data: D, concepts: C, questions: Qs,
+    data: D, concepts: C, questions: Qs, bands: BANDS, levels: LEVELS,
     classify: classify, matchStep: matchStep, diagnostic: diagnostic, resolve: resolve,
     nextAdaptive: nextAdaptive, targetLevel: targetLevel, chooseQuestion: chooseQuestion,
     mastery: mastery, analyze: analyze, buildPath: buildPath, pick: pick, shuffle: shuffle,

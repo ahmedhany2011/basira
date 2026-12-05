@@ -148,6 +148,9 @@
         pow: ['law', 'concept'], powlaws: ['law', 'concept'], alg: ['law', 'sign'],
         algfrac: ['law', 'concept'], lineq: ['sign', 'law']
       };
+      // concepts added after the demo script was written get a middle score and a default error mix
+      var DEF = ['concept', 'arith'];
+      function prefOf(id) { return pref[id] || DEF; }
       var CON = window.BASIRA_DATA.concepts, pre = {};
       CON.forEach(function (c) { pre[c.id] = c.prereqs; });
       var day = 86400000, now = Date.now(), list = [];
@@ -158,12 +161,12 @@
           return (cnt[q.concept] + si) % 5 < k;
         });
         var answers = picks.map(function (q) {
-          var ok = rnd() < p[q.concept], given, err = null, a;
+          var ok = rnd() < (p[q.concept] != null ? p[q.concept] : 0.55), given, err = null, a;
           if (q.type === 'mcq') {
             if (ok) given = q.answer;
             else {
               var wrong = q.options.map(function (_, i) { return i; }).filter(function (i) { return i !== q.answer; });
-              var pf = wrong.filter(function (i) { return q.errors[i] === pref[q.concept][0]; });
+              var pf = wrong.filter(function (i) { return q.errors[i] === prefOf(q.concept)[0]; });
               var from = (pf.length && rnd() < .7) ? pf : wrong;
               given = from[Math.floor(rnd() * from.length)];
               err = q.errors[given];
@@ -180,7 +183,7 @@
           // a weak prerequisite drags the concept down: that is what a diagnostic would confirm
           var weakPre = (pre[q.concept] || []).filter(function (x) { return p[x] != null && p[x] < .5; });
           var asPrereq = weakPre.length && rnd() < .55;
-          var kinds = pref[q.concept];
+          var kinds = prefOf(q.concept);
           var stepIdx = null;
           if (!asPrereq && rnd() < .75) {
             for (var i = 0; i < q.steps.length; i++) { if (q.steps[i].kind === err) { stepIdx = i; break; } }
